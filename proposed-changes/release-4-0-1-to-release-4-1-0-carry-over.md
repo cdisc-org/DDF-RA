@@ -146,9 +146,9 @@ What to do instead:
    - EA doesn't merge two projects automatically. Either recreate the diagram by placing the existing classes, or
      transfer it with EA's diagram export/import. If you transfer it, check that it doesn't create duplicate classes.
      Use whichever the UML maintainers prefer.
-2. **Do it in the same EA session as the 4.1 XMI export**, together with the `USDM` diagram version fix (3.13 → 4.1.0)
-   and UGG-11 if approved. The XMI includes diagrams, so the new diagram appears in `USDM_UML.xmi`. That's harmless to
-   CI: the version check reads only the diagram named `USDM`, and DDF-RA-Tools reads only classes.
+2. **Do it in the same EA session as the 4.1 XMI export**, together with the `USDM` diagram version fix (3.13 → 4.1.0).
+   The XMI includes diagrams, so the new diagram appears in `USDM_UML.xmi`. That's harmless to CI: the version check
+   reads only the diagram named `USDM`, and DDF-RA-Tools reads only classes.
 3. Afterwards, run `usdm-release-check`. Its UML export check (check 2) compares classes, attributes and associations,
    so a diagram-only change should leave it clean.
 
