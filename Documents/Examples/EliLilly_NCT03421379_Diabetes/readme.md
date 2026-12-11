@@ -19,15 +19,15 @@ The digitization is performed by automated mapping and manual updates and interp
 ## Timelines
 -	This study is described in the USDM Implementation Guide complex design section [https://github.com/cdisc-org/DDF-RA/blob/main/Deliverables/IG/USDM-IG.pdf]. It is a crossover study with two treatment periods. Each treatment period includes a challenge treatment to obtain hypoglycemia, followed by the actual study treatment. Timings may be related to the challenge treatment or the study treatment. To make that logically clear, both the challenge and the actual study treatment phase are modelled as separate timelines which could be reused for both crossover periods. 
 -	The encounters as presented in the Schedule of Activities are exactly stored as is in the USDM representation. The reason for this is:
-  o	It enables the rendering of the SoA in the same format as shown in the pdf protocol.
-  o	It can cater for use cases where the number of repeats is not exactly defined. 
+  -	It enables the rendering of the SoA in the same format as shown in the pdf protocol.
+  -	It can cater for use cases where the number of repeats is not exactly defined. 
 -	The SoA in this protocol includes complex textual timing instructions. 
-  o	The hypoglycemia induction and the treatment administration and corresponding assessments are repeated for both treatment periods of the study. The timings of the hypoglycemia induction (challenged by insulin treatment) and of the study treatment are specified in corresponding sub-timelines which are reused for both treatment periods.
-  o	If the schedule of activities indicates a specific order of activities then this is modelled by including separate timepoints for those activities. Although they are planned with a timing different of 0, the 'Start to End' relative timing type indicates that the activities need to be done in that specific order. In this case, the following instances were added for Period 1, Day 1
-    o	DAY_1_RANDOM – referring to Randomization
-    o	P1_PRE_INFUSION – referring to all other activities that need to take place before infusion but after randomization
-    o	P1_INFUSION – the actual infusion and monitoring start
-  o	The start and stop of insulin infusion are stored as separate timepoints in the corresponding sub-timeline. Although the exact duration is not known (as this is depending on the patients responsiveness) we indicate with the start to end reference that the stop happens when it is finished. The text on Page 36 of the protocol indicates that the insulin infusion cannot take more than 4 hours which is indicated in the corresponding time window for stopping the infusion.
-  o	Although not indicated in the SoA itself, Paragraph 9.2.2 on Page 37 indicates that the Study treatment will be given approximately 5 minutes after the insulin infusion has stopped. This is represented in the corresponding timing.
+  -	The hypoglycemia induction and the treatment administration and corresponding assessments are repeated for both treatment periods of the study. The timings of the hypoglycemia induction (challenged by insulin treatment) and of the study treatment are specified in corresponding sub-timelines which are reused for both treatment periods.
+  -	If the schedule of activities indicates a specific order of activities then this is modelled by including separate timepoints for those activities. Although they are planned with a timing different of 0, the 'Start to End' relative timing type indicates that the activities need to be done in that specific order. In this case, the following instances were added for Period 1, Day 1
+    -	DAY_1_RANDOM – referring to Randomization
+    -	P1_PRE_INFUSION – referring to all other activities that need to take place before infusion but after randomization
+    -	P1_INFUSION – the actual infusion and monitoring start
+  -	The start and stop of insulin infusion are stored as separate timepoints in the corresponding sub-timeline. Although the exact duration is not known (as this is depending on the patients responsiveness) we indicate with the start to end reference that the stop happens when it is finished. The text on Page 36 of the protocol indicates that the insulin infusion cannot take more than 4 hours which is indicated in the corresponding time window for stopping the infusion.
+  -	Although not indicated in the SoA itself, Paragraph 9.2.2 on Page 37 indicates that the Study treatment will be given approximately 5 minutes after the insulin infusion has stopped. This is represented in the corresponding timing.
   
 	
