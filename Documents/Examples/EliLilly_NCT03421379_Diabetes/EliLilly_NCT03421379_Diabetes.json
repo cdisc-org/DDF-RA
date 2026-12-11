@@ -1658,8 +1658,8 @@
                 "id": "StudyArm_1",
                 "extensionAttributes": [],
                 "name": "LY-G",
-                "label": "",
-                "description": "LY900018-IMG",
+                "label": "LY900018-IMG",
+                "description": "",
                 "type": {
                   "id": "Code_119",
                   "extensionAttributes": [],
@@ -1679,7 +1679,7 @@
                   "decode": "Data Generated Within Study",
                   "instanceType": "Code"
                 },
-                "populationIds": [],
+                "populationIds": ["StudyCohort_1","StudyCohort_2"],
                 "notes": [],
                 "instanceType": "StudyArm"
               },
@@ -1687,8 +1687,8 @@
                 "id": "StudyArm_2",
                 "extensionAttributes": [],
                 "name": "G-LY",
-                "label": "",
-                "description": "IMG-LY900018",
+                "label": "IMG-LY900018",
+                "description": "",
                 "type": {
                   "id": "Code_121",
                   "extensionAttributes": [],
@@ -1708,7 +1708,7 @@
                   "decode": "Data Generated Within Study",
                   "instanceType": "Code"
                 },
-                "populationIds": [],
+                "populationIds": ["StudyCohort_1","StudyCohort_2"],
                 "notes": [],
                 "instanceType": "StudyArm"
               }
