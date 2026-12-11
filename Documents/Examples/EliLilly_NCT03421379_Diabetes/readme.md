@@ -30,4 +30,53 @@ The digitization is performed by automated mapping and manual updates and interp
 	-	The start and stop of insulin infusion are stored as separate timepoints in the corresponding sub-timeline. Although the exact duration is not known (as this is depending on the patients responsiveness) we indicate with the start to end reference that the stop happens when it is finished. The text on Page 36 of the protocol indicates that the insulin infusion cannot take more than 4 hours which is indicated in the corresponding time window for stopping the infusion.
 	-	Although not indicated in the SoA itself, Paragraph 9.2.2 on Page 37 indicates that the Study treatment will be given approximately 5 minutes after the insulin infusion has stopped. This is represented in the corresponding timing.
   
-	
+## Interventions
+-	The challenge agent Insulin is added as an intervention (StudyIntervention_3) for the study and referred to from the corresponding procedure.  
+-	Sourcing information was described in the protocol for the investigational products but not for the challenge agent insulin. This is handled correspondingly in USDM.
+-	The organization supplying and manufacturing the investigational products were mentioned in the protocol and are correspondingly covered in the ProductOrganizationRole class.
+
+## Footnotes
+-	Most footnotes indicated next to the SoA are included in the Condition class. In some cases an extra footnote or changed text was included based on the other digitization efforts.
+-	Footnotes (stored in the conditions class) are not HTML formatted. Both options are ok in USDM. However, if HTML like symbols are used then the CORE rules might give an error.  
+-	In case the text of multiple footnote was equal in the protocol text, then they were combined to 1 and pointing to the both activities (See Vital Signs and triplicate ECG measurement notes).
+
+## Activities
+-	All activities point either to Child activities, Biomedical Concepts, Biomedical Concept Categories, an activity timeline, or a procedure. 
+-	For questionnaires that are not (yet) covered in the CDISC BC library, it was chosen to add a procedure instead pointing to a questionnaire procedure code. Alternatively, a system can choose to construct a custom BC based on available NCI terminology, or to create a BC surrogate.
+-	No standard codelist is available for procedure type. The following standard terms are used in this digitization:
+	- ADMINISTRATIVE
+	- SAMPLE COLLECTION
+	- TREATMENT
+	- HOSPITALIZATION
+	- MONITORING
+	- SURVEY
+	- FOOD & BEVERAGES
+	Note that these types are added as an example and are not representing an official codelist or recommended approach.
+-	Blood samples for PK and PD are not defined as biomedical concepts in the CDISC BC library. Therefore, the sampling was only added as a sampling procedure in this sample USDM file.
+
+## Biomedical Concepts
+-	Unless otherwise specified lab measurements are expected in serum or plasma.
+-	Most BCs are available in the SDTM BC specializations. The information in this specialization dataset is very helpful for downstream automation like for EDC set-up, DTA creation, and SDTM automation. If applicable, the __TEST and __TESTCD properties were added to the example json file. For each of them only one response code was specified and enabled, which can be used for the downstream SDTM automation.
+-	In case no Biomedical Concept is available from the CDISC BC library it can be constructed as a custom BC based on the term found in the NCIT thesaurus. An example of this is the BC for the FSH measurement. The code from the NCIT thesaurus C74783 is the most likely candidate for a future BC as it indicates ‘measurement’ in the term. See https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C74783. This code is combined with standard data elements for laboratory biomedical concepts that are likely applicable to the BC. A similar excercise has been done for Alcohol breath test: https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C74693. Note that these are not official Biomedical Concepts but the content is likely included when a corresponding Biomedical Concept is added to the library.
+-	In other cases when no Biomedical Concept was available from the CDISC BC library Surrogates were stored in the bCSurrogate class. This was only applicable to the Clinical Serology Tests.
+-	All datatypes specified for BCs are aligned to the datatypes as expressed in the SDTM BC specializations (if specified there). The following datatypes were included
+	- text
+	- integer
+	- datetime
+	- float
+
+## CORE validation
+-	Some errors and warnings are still produced which are due to the full coverage of the study design
+	- WARNING: There is not a one-to-one relationship between code and decode within a codeSytem and corresponding codeSystemVersion. 
+		- The preferred term and submission term might be different. This may cause inconsistencies when they are used for different purposes in the USDM. An example is that the same code is used for the __Test variable and the __TESTCD variable but the decode/submission value is different for both properties.
+	- WARNING: More than one code system version is used for the code system.
+		- The Biomedical Concepts have their own version date and also different coding system versions might be applicable to different areas in the USDM.
+	- WARNING: The biomedical concept category does not have any members or children. 
+		- The Biomedical Concepts of 1 categories is not yet covered. As the corresponding tests are not detailed in the protocol, this example does not yet include the expected biomedical concepts for Drug Screen
+	- ERROR: A planned completion number has been specified for both the study population and one or more cohorts, or it has been specified for only a subset of the cohorts.
+		- The planned enrollment numbers are both specified in the protocol for the total number of patients and as a minimum per cohort. A request is posted to adapt this rule as it is too restrictive for this use case.
+	- WARNING: The duration quantity is specified while the duration is indicated to vary or vice versa.
+		- The maximum duration is indicated in the protocol for the challenge agent but also indicated that it can vary. 
+	- WARNING: The planned duration is not specified for the main timeline
+		- The planned duration of the study was not indicated in the protocol pdf document.
+
