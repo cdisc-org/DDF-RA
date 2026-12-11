@@ -51,7 +51,7 @@ The digitization is performed by automated mapping and manual updates and interp
 	- MONITORING
 	- SURVEY
 	- FOOD & BEVERAGES
-	Note that these types are added as an example and are not representing an official codelist or recommended approach.
+Note that these types are added as an example and are not representing an official codelist or recommended approach.
 -	Blood samples for PK and PD are not defined as biomedical concepts in the CDISC BC library. Therefore, the sampling was only added as a sampling procedure in this sample USDM file.
 
 ## Biomedical Concepts
@@ -74,7 +74,7 @@ The digitization is performed by automated mapping and manual updates and interp
 	- WARNING: The biomedical concept category does not have any members or children. 
 		- The Biomedical Concepts of 1 categories is not yet covered. As the corresponding tests are not detailed in the protocol, this example does not yet include the expected biomedical concepts for Drug Screen
 	- ERROR: A planned completion number has been specified for both the study population and one or more cohorts, or it has been specified for only a subset of the cohorts.
-		- The planned enrollment numbers are both specified in the protocol for the total number of patients and as a minimum per cohort. A request is posted to adapt this rule as it is too restrictive for this use case.
+		- The planned enrollment numbers are both specified in the protocol for the total number of patients and as a minimum per cohort. These do not necessarily add up. A request is posted to adapt this rule in future USDM versions as it is too restrictive for this use case.
 	- WARNING: The duration quantity is specified while the duration is indicated to vary or vice versa.
 		- The maximum duration is indicated in the protocol for the challenge agent but also indicated that it can vary. 
 	- WARNING: The planned duration is not specified for the main timeline
