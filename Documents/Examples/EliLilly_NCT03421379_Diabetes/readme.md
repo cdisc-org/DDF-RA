@@ -65,7 +65,7 @@ The digitization is performed by automated mapping and manual updates and interp
 	- float
 
 ## CORE validation
--	Some errors and warnings are still produced which are due to the full coverage of the study design
+-	When running the USDM v4.0 Core rules on the json output, the following error and warnings are still produced. These issues are implicit of covering the full study design.
 	- WARNING: There is not a one-to-one relationship between code and decode within a codeSytem and corresponding codeSystemVersion. 
 		- The preferred term and submission term might be different. This may cause inconsistencies when they are used for different purposes in the USDM. An example is that the same code is used for the __Test variable and the __TESTCD variable but the decode/submission value is different for both properties.
 	- WARNING: More than one code system version is used for the code system.
