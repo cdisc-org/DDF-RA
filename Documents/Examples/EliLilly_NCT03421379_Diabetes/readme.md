@@ -43,7 +43,7 @@ The digitization is performed by automated mapping and manual updates and interp
 ## Activities
 -	All activities point either to Child activities, Biomedical Concepts, Biomedical Concept Categories, an activity timeline, or a procedure. 
 -	For questionnaires that are not (yet) covered in the CDISC BC library, it was chosen to add a procedure instead pointing to a questionnaire procedure code. Alternatively, a system can choose to construct a custom BC based on available NCI terminology, or to create a BC surrogate.
--	No standard codelist is available for procedure type. The following standard terms are used in this digitization:
+-	No standard codelist is available for procedure type. The following standard terms are used in this digitization (Note that these types are added as an example and are not representing an official codelist or recommended approach):
 	- ADMINISTRATIVE
 	- SAMPLE COLLECTION
 	- TREATMENT
@@ -51,7 +51,6 @@ The digitization is performed by automated mapping and manual updates and interp
 	- MONITORING
 	- SURVEY
 	- FOOD & BEVERAGES
-Note that these types are added as an example and are not representing an official codelist or recommended approach.
 -	Blood samples for PK and PD are not defined as biomedical concepts in the CDISC BC library. Therefore, the sampling was only added as a sampling procedure in this sample USDM file.
 
 ## Biomedical Concepts
