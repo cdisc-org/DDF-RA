@@ -28,6 +28,7 @@ import re
 import shutil
 import sys
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,17 +38,10 @@ PRIM_JSON = {"string": {"type": "string"}, "boolean": {"type": "boolean"}, "inte
              "float": {"type": "number"}, "number": {"type": "number"},
              "date": {"type": "string", "format": "date"}, "datetime": {"type": "string", "format": "date-time"}}
 CT_SHEET = "DDF Entities&Attributes"
-IRREGULAR = {"children": "child", "criteria": "criterion"}
 
 
-def singular(w: str) -> str:
-    if w in IRREGULAR:
-        return IRREGULAR[w]
-    if w.endswith("ies"):
-        return w[:-3] + "y"
-    if w.endswith("s") and not w.endswith("ss"):
-        return w[:-1]
-    return w
+class ApplyError(Exception):
+    """An --apply edit could not be made; neither API file is written."""
 
 
 def title(name: str) -> str:
@@ -155,7 +149,7 @@ def prop_schema(m: U.Model, owner: str, p: U.Prop, io: str, kind: str) -> tuple[
     """(api property name, JSON schema, required?) for a UML property."""
     name, req = p.name, p.required
     if p.kind == "association" and kind == "Ref":
-        name = singular(p.name) + ("Ids" if p.many else "Id")
+        name = U.api_ref_name(p.name, p.many)
         base = {"type": "string"}
     elif is_prim(p.type):
         base = dict(PRIM_JSON[p.type.lower()])
@@ -323,68 +317,192 @@ def example_usage(repo: Path, ref: str | None, classes: set[str]) -> dict[str, d
 
 
 # --------------------------------------------------------------------------- apply
-def api_edits(cur: U.Model, added, changes, rels):
-    """Edits as data: (schema, op, name, schema-json, required?) with op in
-    new_schema / set_prop / del_prop."""
-    new_set = set(added)
-    edits = []
-    for c in added:
-        if cur.classes[c].abstract:
-            continue
-        for io in ("Input", "Output"):
-            edits.append((f"{c}-{io}", "new_schema", None, class_schema(cur, c, io, rels, new_set), None))
-    for c, prop, kind, old, new in changes:
-        for t in cur.concrete_for(c):
+@dataclass
+class Edit:
+    """One API edit, applied identically to the JSON and the YAML file.
+
+    op: new_schema / del_schema / set_prop / del_prop. For property edits, `uml` holds the UML
+    property as it was and as it is now: the API property is found under any name either can have
+    (`x`, `xId`, `xIds`, `<singular>Id`, …), so a rename (Value↔Ref, 1↔many) removes the old name.
+    `others` are the class's other UML properties; their API properties are never removed.
+    `note` says why the edit exists when section 3's per-change listing does not already show it."""
+    schema: str
+    op: str
+    name: str | None = None
+    body: dict | None = None
+    req: bool = False
+    uml: list = field(default_factory=list)
+    others: list = field(default_factory=list)
+    note: str = ""
+
+
+def declaring(m: U.Model, cname: str, pname: str) -> str:
+    """The class in cname's ancestry that declares pname."""
+    c = m.classes.get(cname)
+    if not c or pname in c.props:
+        return cname
+    for s in c.supers:
+        if pname in m.all_props(s):
+            return declaring(m, s, pname)
+    return cname
+
+
+def _concrete(m: U.Model, c: str) -> bool:
+    return c in m.classes and not m.classes[c].abstract
+
+
+def _ref_targets(m: U.Model, t: str) -> tuple:
+    """The schemas a $ref to class t resolves to (its concrete subclasses when abstract)."""
+    if t not in m.classes:
+        return ()
+    return tuple(sorted(s for s in m.subclasses(t) if not m.classes[s].abstract)) if m.classes[t].abstract else (t,)
+
+
+def api_edits(cur: U.Model, base: U.Model, changes, rels) -> list[Edit]:
+    """The API edits that turn the base model's schemas into the current model's.
+
+    Works per concrete class on all (own + inherited) properties, so it covers new and removed
+    classes, classes that become abstract or concrete, superclass changes, and properties whose
+    type is an abstract class that gained or lost concrete subclasses (its anyOf list changes)."""
+    new_set = set(cur.classes) - set(base.classes)
+    covered = {(t, p) for c, p, *_ in changes for t in cur.concrete_for(c)}
+    retargeted = {t for t in set(cur.classes) & set(base.classes) if _ref_targets(cur, t) != _ref_targets(base, t)}
+    edits: list[Edit] = []
+    for t in sorted(set(base.classes) | set(cur.classes)):
+        was, now = _concrete(base, t), _concrete(cur, t)
+        if now and not was:
+            note = "" if t in new_set else "class is now concrete"
             for io in ("Input", "Output"):
-                if kind == "removed":
-                    edits.append((f"{t}-{io}", "del_prop", prop, None, None))
+                edits.append(Edit(f"{t}-{io}", "new_schema", body=class_schema(cur, t, io, rels, new_set), note=note))
+            continue
+        if was and not now:
+            note = "class removed from the UML" if t not in cur.classes else "class is now abstract"
+            for io in ("Input", "Output"):
+                edits.append(Edit(f"{t}-{io}", "del_schema", note=note))
+            continue
+        if not now:
+            continue
+        a, b = base.all_props(t), cur.all_props(t)
+        for pn in sorted(set(a) | set(b)):
+            pa, pb = a.get(pn), b.get(pn)
+            others = [p for n, p in b.items() if n != pn]
+            if pb is None:
+                note = "" if (t, pn) in covered else "no longer inherited"
+                for io in ("Input", "Output"):
+                    edits.append(Edit(f"{t}-{io}", "del_prop", name=pn, uml=[pa], others=others, note=note))
+                continue
+            if pa is not None and (pa.type, pa.lower, pa.upper, pa.kind) == (pb.type, pb.lower, pb.upper, pb.kind):
+                if pb.kind != "association" or not set(pb.type.split("|")) & retargeted:
                     continue
-                k = rel_kind(cur, c, new, rels, new_set)[0] if new.kind == "association" else ""
-                n, s, req = prop_schema(cur, c, new, io, k)
-                edits.append((f"{t}-{io}", "set_prop", n, s, req))
+                note = "a target class gained or lost concrete subclasses"
+            elif (t, pn) in covered:
+                note = ""
+            else:
+                note = "now inherited" if pa is None else "inherited property changed"
+            k = rel_kind(cur, declaring(cur, t, pn), pb, rels, new_set)[0] if pb.kind == "association" else ""
+            for io in ("Input", "Output"):
+                n, s, req = prop_schema(cur, t, pb, io, k)
+                edits.append(Edit(f"{t}-{io}", "set_prop", name=n, body=s, req=req,
+                                  uml=[p for p in (pa, pb) if p is not None], others=others, note=note))
     return edits
 
 
-def apply_json(path: Path, edits, version: str | None) -> list[str]:
-    raw = path.read_text(encoding="utf-8")
+def resolve_drops(e: Edit, keys) -> list[str]:
+    """The existing API property names (among `keys`) that this edit replaces or removes."""
+    keys = list(keys)
+    protected = {U.api_name_for(o, keys) for o in e.others} - {None}
+    out: list[str] = []
+    cands = [c for p in e.uml for c in U.api_name_candidates(p)] + ([e.name] if e.name else [])
+    for c in cands:
+        if c in keys and c not in protected and c not in out:
+            out.append(c)
+    return out
+
+
+def anchor_after(keys: list[str], drops: list[str], default: str = "instanceType") -> str | None:
+    """Key to insert in front of: the one after the first dropped key (so a replaced property keeps
+    its place), else `default`; None means append."""
+    idx = [i for i, k in enumerate(keys) if k in drops]
+    if idx:
+        return next((k for k in keys[idx[0] + 1:] if k not in drops), None)
+    return default if default in keys else None
+
+
+def _refs(obj, out: dict[str, list[str]], path: str = ""):
+    """$ref value -> the JSON paths it appears at."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "$ref" and isinstance(v, str):
+                out.setdefault(v, []).append(path)
+            else:
+                _refs(v, out, f"{path}.{k}" if path else k)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            _refs(v, out, f"{path}[{i}]")
+
+
+def apply_json(raw: str, edits: list[Edit], version: str | None) -> tuple[str, list[str]]:
+    """The edited USDM_API.json text (load + dump, the file's own formatting) and a log."""
     d = json.loads(raw)
     S = d["components"]["schemas"]
     log = []
-    for sch, op, name, body, req in edits:
-        if op == "new_schema":
-            if sch in S:
-                log.append(f"JSON: `{sch}` already exists; left unchanged")
+    for e in edits:
+        if e.op == "new_schema":
+            if e.schema in S:
+                log.append(f"JSON: `{e.schema}` already exists; left unchanged")
                 continue
-            S[sch] = body
-            log.append(f"JSON: added schema `{sch}`")
+            S[e.schema] = e.body
+            log.append(f"JSON: added schema `{e.schema}`")
             continue
-        if sch not in S:
-            log.append(f"JSON: schema `{sch}` not found; skipped `{name}`")
+        if e.op == "del_schema":
+            log.append(f"JSON: removed schema `{e.schema}`" if S.pop(e.schema, None) is not None
+                       else f"JSON: schema `{e.schema}` not found; nothing to remove")
             continue
-        props, required = S[sch]["properties"], S[sch].setdefault("required", [])
-        if op == "del_prop":
-            props.pop(name, None)
-            if name in required:
-                required.remove(name)
-            log.append(f"JSON: removed `{sch}.{name}`")
+        if e.schema not in S:
+            log.append(f"JSON: schema `{e.schema}` not found; skipped `{e.name}`")
             continue
-        items = [(k, v) for k, v in props.items() if k != name]
-        pos = next((i for i, (k, _) in enumerate(items) if k == "instanceType"), len(items))
-        items.insert(pos, (name, body))
-        S[sch]["properties"] = dict(items)
-        if req and name not in required:
-            rpos = required.index("instanceType") if "instanceType" in required else len(required)
-            required.insert(rpos, name)
-        if not req and name in required:
-            required.remove(name)
-        log.append(f"JSON: set `{sch}.{name}`" + (" (required)" if req else ""))
+        sch = S[e.schema]
+        props = sch.get("properties", {})
+        drops = resolve_drops(e, props)
+        if e.op == "del_prop":
+            if not drops:
+                log.append(f"JSON: `{e.schema}` has no property for UML `{e.name}`; nothing removed")
+                continue
+            for n in drops:
+                props.pop(n)
+                if n in sch.get("required", []):
+                    sch["required"].remove(n)
+            log.append(f"JSON: removed `{e.schema}.{'`, `'.join(drops)}`")
+            continue
+        anchor = anchor_after(list(props), drops)
+        items = [(k, v) for k, v in props.items() if k not in drops]
+        pos = next((i for i, (k, _) in enumerate(items) if k == anchor), len(items))
+        items.insert(pos, (e.name, e.body))
+        sch["properties"] = dict(items)
+        if "required" in sch:
+            req = sch["required"]
+            ranchor = anchor_after(req, drops)
+            new_req = [x for x in req if x not in drops]
+            if e.req:
+                new_req.insert(next((i for i, x in enumerate(new_req) if x == ranchor), len(new_req)), e.name)
+            sch["required"] = new_req
+        elif e.req:
+            sch["required"] = [e.name]
+        gone = [n for n in drops if n != e.name]
+        log.append(f"JSON: set `{e.schema}.{e.name}`" + (" (required)" if e.req else "") +
+                   (f", replacing `{'`, `'.join(gone)}`" if gone else ""))
     d["components"]["schemas"] = dict(sorted(S.items()))
     if version:
         d["info"]["version"] = version
         log.append(f"JSON: info.version = {version}")
+    refs: dict[str, list[str]] = {}
+    _refs(d, refs)
+    for ref, where in sorted(refs.items()):
+        if ref.startswith("#/components/schemas/") and ref.rsplit("/", 1)[1] not in S:
+            log.append(f"WARNING: `{ref}` no longer exists but is still referenced at "
+                       + ", ".join(f"`{w}`" for w in where) + "; fix by hand in both API files")
     out = json.dumps(d, indent=2)
-    path.write_text(out + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
-    return log
+    return out + ("\n" if raw.endswith("\n") else ""), log
 
 
 def _block(lines: list[str], start: int, indent: int) -> int:
@@ -399,66 +517,112 @@ def _block(lines: list[str], start: int, indent: int) -> int:
     return i
 
 
-def apply_yaml(path: Path, edits, version: str | None) -> list[str]:
-    text = path.read_text(encoding="utf-8")
+_YPROP = re.compile(r"^        ('[^']*'|\"[^\"]*\"|[^\s:'\"\-][^:]*):")
+
+
+def apply_yaml(text: str, edits: list[Edit], version: str | None) -> tuple[str, list[str]]:
+    """The edited USDM_API.yaml text (line edits in the file's own style) and a log.
+    Raises ApplyError when the file's layout is not the one expected."""
     lines = text.split("\n")
     log = []
-    sch_start = next(i for i, ln in enumerate(lines) if ln == "  schemas:")
-    sch_end = _block(lines, sch_start, 2)
+    if "  schemas:" not in lines:
+        raise ApplyError("USDM_API.yaml has no `  schemas:` line (components/schemas at 2-space indent)")
+    sch_start = lines.index("  schemas:")
 
     def find_schema(name):
-        for i in range(sch_start + 1, sch_end):
-            if re.match(rf"^    '?{re.escape(name)}'?:\s*$", lines[i]):
+        for i in range(sch_start + 1, _block(lines, sch_start, 2)):
+            if re.match(rf"^    ['\"]?{re.escape(name)}['\"]?:\s*$", lines[i]):
                 return i
         return None
 
-    for sch, op, name, body, req in edits:
-        if op == "new_schema":
-            if find_schema(sch) is not None:
-                log.append(f"YAML: `{sch}` already exists; left unchanged")
-                continue
-            names = [(i, re.match(r"^    '?([^':]+)'?:\s*$", lines[i]).group(1)) for i in range(sch_start + 1, sch_end)
-                     if re.match(r"^    \S[^:]*:\s*$", lines[i])]
-            at = next((i for i, n in names if n > sch), sch_end)
-            new = to_yaml({sch: body}, 4)
-            lines[at:at] = new
-            sch_end += len(new)
-            log.append(f"YAML: added schema `{sch}`")
-            continue
-        s = find_schema(sch)
-        if s is None:
-            log.append(f"YAML: schema `{sch}` not found; skipped `{name}`")
-            continue
+    def section(s, key):
+        """(key line, end, inline-empty?) of `      key:` in the schema at line s; (None, schema end, False)."""
         e = _block(lines, s, 4)
-        p = next((i for i in range(s, e) if lines[i] == "      properties:"), None)
-        pe = _block(lines, p, 6)
-        cur_i = next((i for i in range(p + 1, pe) if re.match(rf"^        {re.escape(name)}:", lines[i])), None)
-        if cur_i is not None:
-            ce = _block(lines, cur_i, 8)
-            del lines[cur_i:ce]
-            delta = -(ce - cur_i)
-            sch_end += delta
-            pe += delta
-            e += delta
-        if op == "set_prop":
-            it = next((i for i in range(p + 1, pe) if lines[i] == "        instanceType:"), pe)
-            new = to_yaml({name: body}, 8)
-            lines[it:it] = new
-            sch_end += len(new)
-            e += len(new)
-        rq = next((i for i in range(s, e) if lines[i] == "      required:"), None)
-        if rq is not None:
-            re_ = _block(lines, rq, 6)
-            entry = next((i for i in range(rq + 1, re_) if lines[i].strip() in (f"- {name}", f"- '{name}'")), None)
-            if entry is not None and not (op == "set_prop" and req):
-                del lines[entry]
-                sch_end -= 1
-            elif entry is None and op == "set_prop" and req:
-                it = next((i for i in range(rq + 1, re_) if lines[i].strip() == "- instanceType"), re_)
-                lines.insert(it, f"      - {name}")
-                sch_end += 1
-        log.append(f"YAML: {'removed' if op == 'del_prop' else 'set'} `{sch}.{name}`" +
-                   (" (required)" if req else ""))
+        for i in range(s + 1, e):
+            if lines[i] == f"      {key}:":
+                return i, _block(lines, i, 6), False
+            if re.match(rf"^      {key}:\s*(\[\]|\{{\}})\s*$", lines[i]):
+                return i, i + 1, True
+        return None, e, False
+
+    def prop_keys(s):
+        p, pe, _ = section(s, "properties")
+        if p is None:
+            return []
+        return [(m.group(1).strip("'\""), i) for i in range(p + 1, pe) if (m := _YPROP.match(lines[i]))]
+
+    def req_items(s):
+        rq, re_, _ = section(s, "required")
+        if rq is None:
+            return []
+        return [(lines[i][8:].strip().strip("'\""), i) for i in range(rq + 1, re_) if lines[i].startswith("      - ")]
+
+    def drop(s, n):
+        i = next((i for k, i in prop_keys(s) if k == n), None)
+        if i is not None:
+            del lines[i:_block(lines, i, 8)]
+        j = next((j for k, j in req_items(s) if k == n), None)
+        if j is not None:
+            del lines[j]
+
+    for e in edits:
+        if e.op == "new_schema":
+            if find_schema(e.schema) is not None:
+                log.append(f"YAML: `{e.schema}` already exists; left unchanged")
+                continue
+            end = _block(lines, sch_start, 2)
+            names = [(i, m.group(1)) for i in range(sch_start + 1, end)
+                     if (m := re.match(r"^    ['\"]?([^'\":\s][^'\":]*)['\"]?:\s*$", lines[i]))]
+            at = next((i for i, n in names if n > e.schema), end)
+            lines[at:at] = to_yaml({e.schema: e.body}, 4)
+            log.append(f"YAML: added schema `{e.schema}`")
+            continue
+        s = find_schema(e.schema)
+        if e.op == "del_schema":
+            if s is None:
+                log.append(f"YAML: schema `{e.schema}` not found; nothing to remove")
+            else:
+                del lines[s:_block(lines, s, 4)]
+                log.append(f"YAML: removed schema `{e.schema}`")
+            continue
+        if s is None:
+            log.append(f"YAML: schema `{e.schema}` not found; skipped `{e.name}`")
+            continue
+        keys = [k for k, _ in prop_keys(s)]
+        drops = resolve_drops(e, keys)
+        if e.op == "del_prop":
+            if not drops:
+                log.append(f"YAML: `{e.schema}` has no property for UML `{e.name}`; nothing removed")
+                continue
+            for n in drops:
+                drop(s, n)
+            log.append(f"YAML: removed `{e.schema}.{'`, `'.join(drops)}`")
+            continue
+        anchor = anchor_after(keys, drops)
+        ranchor = anchor_after([k for k, _ in req_items(s)], drops)
+        for n in drops:
+            drop(s, n)
+        p, _, inline = section(s, "properties")
+        if p is None:
+            lines.insert(s + 1, "      properties:")
+        elif inline:
+            lines[p] = "      properties:"
+        at = next((i for k, i in prop_keys(s) if k == anchor), None) if anchor else None
+        if at is None:
+            at = section(s, "properties")[1]
+        lines[at:at] = to_yaml({e.name: e.body}, 8)
+        if e.req:
+            rq, re_, inline = section(s, "required")
+            if rq is None:
+                lines[re_:re_] = ["      required:", f"      - {y_scalar(e.name)}"]
+            else:
+                if inline:
+                    lines[rq] = "      required:"
+                at = next((i for k, i in req_items(s) if k == ranchor), None) if ranchor else None
+                lines.insert(at if at is not None else section(s, "required")[1], f"      - {y_scalar(e.name)}")
+        gone = [n for n in drops if n != e.name]
+        log.append(f"YAML: set `{e.schema}.{e.name}`" + (" (required)" if e.req else "") +
+                   (f", replacing `{'`, `'.join(gone)}`" if gone else ""))
     if version:
         for i, ln in enumerate(lines):
             if ln == "info:":
@@ -470,8 +634,37 @@ def apply_yaml(path: Path, edits, version: str | None) -> list[str]:
                     if lines[j] and not lines[j].startswith(" "):
                         break
                 break
-    path.write_text("\n".join(lines), encoding="utf-8")
-    return log
+    return "\n".join(lines), log
+
+
+def apply_api(repo: Path, tmp: Path, edits: list[Edit], version: str | None) -> list[str]:
+    """Apply the edits to both API files, or to neither: both texts are built in memory and checked
+    to agree (schemas, properties, required lists of every schema touched) before either is written."""
+    jp, yp = repo / U.API_JSON, repo / U.API_YAML
+    try:
+        jtext, jlog = apply_json(jp.read_text(encoding="utf-8"), edits, version)
+        ytext, ylog = apply_yaml(yp.read_text(encoding="utf-8"), edits, version)
+    except ApplyError as e:
+        raise ApplyError(f"{e}. Neither USDM_API.json nor USDM_API.yaml was changed.") from None
+    except Exception as e:  # noqa: BLE001 - any failure must leave both files untouched
+        raise ApplyError(f"{type(e).__name__}: {e}. Neither USDM_API.json nor USDM_API.yaml was changed.") from e
+    probe = tmp / "USDM_API.applied.yaml"
+    probe.write_text(ytext, encoding="utf-8")
+    js, ys = U.api_schema_props(json.loads(jtext)), U.yaml_schemas(probe)
+    bad = []
+    for sch in sorted({e.schema for e in edits}):
+        if (sch in js) != (sch in ys):
+            bad.append(f"`{sch}` exists in {'JSON' if sch in js else 'YAML'} only")
+        elif sch in js and js[sch] != ys[sch]:
+            bad.append(f"`{sch}` properties/required differ (JSON {sorted(js[sch]['props'])} "
+                       f"req {sorted(js[sch]['required'])}; YAML {sorted(ys[sch]['props'])} "
+                       f"req {sorted(ys[sch]['required'])})")
+    if bad:
+        raise ApplyError("the edited JSON and YAML would not agree: " + "; ".join(bad) +
+                         ". Neither USDM_API.json nor USDM_API.yaml was changed.")
+    jp.write_text(jtext, encoding="utf-8")
+    yp.write_text(ytext, encoding="utf-8")
+    return jlog + ylog
 
 
 # --------------------------------------------------------------------------- main
@@ -498,12 +691,15 @@ def main():
         ct_last = ct_last_row(src.path(args.ref, U.CT))
         added, removed, changes, cls_changes = diff_models(cur, base)
         new_set = set(added)
+        edits = api_edits(cur, base, changes, rels)
         L: list[str] = []
         w = L.append
         label = args.ref or "working tree"
         w(f"# USDM change pack: `{label}` vs `{args.base}`\n")
         w(f"UML source: `.{args.model}`. Generated drafts: every `TBD` and `<…>` needs a person (C-codes, "
-          "definitions, codelists, wording). Nothing in the repository was changed.\n")
+          "definitions, codelists, wording). " +
+          ("The section 3 API edits were applied to the working tree (see the end)." if args.apply
+           else "Nothing in the repository was changed.") + "\n")
 
         # 1 ------------------------------------------------------------------
         w("## 1. UML changes\n")
@@ -591,20 +787,47 @@ def main():
                                          if targets != [c] else "") + "\n")
             for prop, kind, old, new in items:
                 if kind == "removed":
-                    w(f"- Remove property `{prop}` (and from `required`) in every `-Input`/`-Output` schema above.")
+                    names = ", ".join(f"`{x}`" for x in U.api_name_candidates(old))
+                    w(f"- Remove the API property for `{prop}` (named {names} depending on its form; also its "
+                      "`required` entry) in every `-Input`/`-Output` schema above.")
                     continue
                 k = rel_kind(cur, c, new, rels, new_set) if new.kind == "association" else ("", "")
                 if new.kind == "association":
                     assoc_notes.append(f"`{c}.{prop}` → **{k[0]}** ({k[1]})")
                 for io in ("Input", "Output"):
                     n, s, req = prop_schema(cur, c, new, io, k[0])
+                    old_names = [x for x in U.api_name_candidates(old) if x != n] if old is not None else []
                     w(f"- `-{io}`: {'set' if kind == 'changed' else 'add'} property `{n}`"
-                      + ("; add to `required`" if req else "; not required") + ":")
+                      + ("; add to `required`" if req else "; not required")
+                      + (f"; remove the old property if it is named one of {', '.join(f'`{x}`' for x in old_names)}"
+                         if old_names else "") + ":")
                     w("  ```json")
                     w("  " + json.dumps({n: s}))
                     w("  ```")
                     w("  ```yaml")
                     L.extend("  " + line for line in to_yaml({n: s}, 0))
+                    w("  ```")
+            w("")
+        extra = [e for e in edits if e.note]
+        if extra:
+            w("### Removed classes, class changes and inherited properties\n")
+            w("Edits that follow from removed classes, abstract/concrete or superclass changes, or a change "
+              "in the concrete subclasses an `anyOf` lists:\n")
+            for e in extra:
+                if e.op == "new_schema":
+                    w(f"- Add schema `{e.schema}` ({e.note}):")
+                    w("  ```json")
+                    w("  " + json.dumps({e.schema: e.body}))
+                    w("  ```")
+                elif e.op == "del_schema":
+                    w(f"- Remove schema `{e.schema}` ({e.note}), and every `$ref` to it")
+                elif e.op == "del_prop":
+                    w(f"- `{e.schema}`: remove the API property for `{e.name}` and its `required` entry ({e.note})")
+                else:
+                    w(f"- `{e.schema}`: set property `{e.name}`" + ("; add to `required`" if e.req else "; not required")
+                      + f" ({e.note}):")
+                    w("  ```json")
+                    w("  " + json.dumps({e.name: e.body}))
                     w("  ```")
             w("")
         if assoc_notes:
@@ -691,9 +914,10 @@ def main():
         w("- [ ] Informative model diagram (`Documents/DDF USDM Model Informative.*`)")
         w("- [ ] Implementation Guide (`Deliverables/IG/USDM-IG.pdf`)")
         if args.apply:
-            edits = api_edits(cur, added, changes, rels)
-            log = apply_json(repo / U.API_JSON, edits, args.set_version)
-            log += apply_yaml(repo / U.API_YAML, edits, args.set_version)
+            try:
+                log = apply_api(repo, src.tmp, edits, args.set_version)
+            except ApplyError as e:
+                sys.exit(f"--apply failed: {e}")
             w("\n## Applied to the working tree\n")
             L.extend(f"- {x}" for x in log)
         text = "\n".join(L) + "\n"

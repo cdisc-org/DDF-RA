@@ -37,7 +37,7 @@ python3 -I .claude/skills/usdm-release-check/scripts/release_check.py --out "$TM
 | -- | -- |
 | `--ref REF` | Check a git ref instead of the working tree |
 | `--prev-ref REF` | Previous release, as CI's `prev-branch` input (default `main`) |
-| `--branch NAME` | Override the branch name used for `CURRENT_VERSION` |
+| `--branch NAME` | Override the branch name used for `CURRENT_VERSION`. Default: the current branch, or the `--ref` without a remote prefix (`origin/release-4-1-0` → `release-4-1-0`). For a tag or commit id, pass it: otherwise the branch version is unknown and the branch-version checks are skipped (reported as a WARN) |
 | `--model qea\|xmi` | UML used for checks 4 and 6. Default `qea` (the model being edited); use `xmi` to see exactly what CI will see |
 | `--tools PATH` | Path to a DDF-RA-Tools checkout. Runs `main.py` on copies of the inputs and reports `alignment.csv` |
 | `--tools-python PY` | Python with DDF-RA-Tools' `requirements.txt` installed (default: the interpreter running the script) |
@@ -86,8 +86,9 @@ In the Claude Code sandbox, set `UV_CACHE_DIR="$TMPDIR/uvcache"` first.
 - The YAML is read by indentation (2 spaces, as the project's file is written). Unusual
   formatting may need `--model`/manual review.
 - Id-reference names are matched with simple English singular rules plus the irregulars
-  `children → child` and `criteria → criterion`. Add others to `IRREGULAR` in the script if a
-  false "no API property" appears.
+  `children → child` and `criteria → criterion`. Add others to `IRREGULAR_PLURALS` in
+  `usdm_lib.py` (all three copies) if a false "no API property" appears. The
+  `usdm-model-propagation` skill uses the same rules to name the properties it writes.
 - The script checks presence and required-ness, not data types or definitions.
 - `scripts/usdm_lib.py` is shared with the `usdm-model-propagation` and `usdm-core-rules-audit`
   skills. Keep the copies identical.

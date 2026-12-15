@@ -36,6 +36,41 @@ RULES_CHANGES = "Deliverables/RULES/USDM_CORE_Rules_Changes.xlsx"
 DATA_STRUCTURE = "Deliverables/UML/dataStructure.yml"
 
 PRIMITIVES = {"string", "boolean", "integer", "float", "date", "datetime", "number"}
+IRREGULAR_PLURALS = {"children": "child", "criteria": "criterion"}
+
+
+def singular(word: str) -> str:
+    """Singular of an association role name, as used in id-reference API names (xId / xIds)."""
+    if word in IRREGULAR_PLURALS:
+        return IRREGULAR_PLURALS[word]
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith("sses") or word.endswith("xes"):
+        return word[:-2]
+    if word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def api_ref_name(role: str, many: bool) -> str:
+    """API property name of an association held as an id reference."""
+    return singular(role) + ("Ids" if many else "Id")
+
+
+def api_name_candidates(prop: "Prop") -> list[str]:
+    """Every API property name that can represent a UML property (value or id-reference form)."""
+    cands = [prop.name]
+    if prop.kind == "association":
+        s = singular(prop.name)
+        for c in (f"{prop.name}Id", f"{prop.name}Ids", f"{s}Id", f"{s}Ids"):
+            if c not in cands:
+                cands.append(c)
+    return cands
+
+
+def api_name_for(prop: "Prop", props) -> str | None:
+    """The API property (among `props`) that represents a UML property, if any."""
+    return next((c for c in api_name_candidates(prop) if c in props), None)
 
 
 # --------------------------------------------------------------------------- model

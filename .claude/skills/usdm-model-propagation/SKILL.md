@@ -47,10 +47,22 @@ what the other two need from the UML change and drafts it.
    python3 -I .claude/skills/usdm-model-propagation/scripts/propose_changes.py --base main --apply --set-version 4.1.0
    ```
 
+   - The edits are worked out per concrete class from its own and inherited properties, so they
+     also cover removed classes (schemas deleted), classes that become abstract or concrete,
+     superclass changes, and `anyOf` lists that change when an abstract class gains or loses
+     concrete subclasses.
+   - A property is found under any name it can have in the API (`x`, `xId`, `xIds`,
+     `<singular>Id(s)`), so removing an id-reference association, or changing Value↔Ref or 1↔many,
+     removes the old name. The class's other properties are never touched.
    - JSON is edited by load and dump with 2-space indentation, which reproduces the file's format
-     exactly. New schemas go in sorted position; new properties and `required` entries go just
-     before `instanceType`, as in every existing schema.
-   - YAML is edited by inserting text at the same positions, in the file's style.
+     exactly. New schemas go in sorted position. A replaced property keeps its position; a new
+     property or `required` entry goes just before `instanceType`, as in every existing schema.
+   - YAML is edited by inserting text at the same positions, in the file's style. A missing
+     `properties:` or `required:` block is created.
+   - Both files are built in memory and checked to agree on every schema touched before either is
+     written. If anything fails, neither file changes.
+   - A `$ref` that still points at a removed schema (for example in an endpoint under `paths`) is
+     reported as a WARNING with its location; fix those by hand.
    - Running it again is safe: existing schemas are left alone and properties are replaced, not
      duplicated.
    - Show the user `git diff --stat` and the key hunks afterwards.

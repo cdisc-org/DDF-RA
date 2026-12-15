@@ -60,30 +60,6 @@ class Artifacts:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
 
-IRREGULAR = {"children": "child", "criteria": "criterion"}
-
-
-def singular(word: str) -> str:
-    if word in IRREGULAR:
-        return IRREGULAR[word]
-    if word.endswith("ies"):
-        return word[:-3] + "y"
-    if word.endswith("sses") or word.endswith("xes"):
-        return word[:-2]
-    if word.endswith("s") and not word.endswith("ss"):
-        return word[:-1]
-    return word
-
-
-def api_name_for(prop: U.Prop, props: set[str]) -> str | None:
-    """The API property that represents a UML property (value or id-reference form)."""
-    cands = [prop.name]
-    if prop.kind == "association":
-        s = singular(prop.name)
-        cands += [f"{prop.name}Id", f"{prop.name}Ids", f"{s}Id", f"{s}Ids"]
-    return next((c for c in cands if c in props), None)
-
-
 # --------------------------------------------------------------------------- checks
 def check_versions(r: U.Report, a: Artifacts, repo: Path, prev_ref: str, branch: str):
     S = "1. Versions (CI gate)"
@@ -94,29 +70,38 @@ def check_versions(r: U.Report, a: Artifacts, repo: Path, prev_ref: str, branch:
     qea_v = U.qea_diagram_version(qea_p) if qea_p else None
     prev_raw = U.git_show(repo, prev_ref, U.API_JSON)
     prev_v = U.load_api_json(prev_raw).get("info", {}).get("version") if prev_raw else None
-    cur = branch.replace("release-", "", 1) if branch.startswith("release-") else ""
+    known = bool(branch) and branch.startswith("release-")
+    CV = branch.replace("release-", "", 1) if known else ""
 
-    PV, CV, AV, UV = U.hyphen(prev_v), cur, U.hyphen(api_v), U.hyphen(xmi_v)
+    PV, AV, UV = U.hyphen(prev_v), U.hyphen(api_v), U.hyphen(xmi_v)
     r.info(S, f"PREVIOUS_VERSION `{PV or '?'}` (API info.version on `{prev_ref}`) · CURRENT_VERSION "
-              f"`{CV or '?'}` (branch `{branch}`) · CURRENT_API_VERSION `{AV or '?'}` · CURRENT_UML_VERSION `{UV or '?'}`")
-    if not branch.startswith("release-"):
-        r.warn(S, f"Branch `{branch}` is not named `release-<version>`; CI derives CURRENT_VERSION from the "
-                  "branch name, so the workflow would fail here. Checks below assume the API version is the target.")
-        CV = AV
-    for label, v in (("PREVIOUS_VERSION", PV), ("CURRENT_VERSION", CV), ("CURRENT_API_VERSION", AV),
-                     ("CURRENT_UML_VERSION", UV)):
+              f"`{CV or '?'}` (branch `{branch or '?'}`) · CURRENT_API_VERSION `{AV or '?'}` · "
+              f"CURRENT_UML_VERSION `{UV or '?'}`")
+    labels = [("PREVIOUS_VERSION", PV), ("CURRENT_API_VERSION", AV), ("CURRENT_UML_VERSION", UV)]
+    if known:
+        labels.insert(1, ("CURRENT_VERSION", CV))
+    for label, v in labels:
         if "-" not in v:
             r.fail(S, f"{label} is missing or has no '.'/'-' separator (`{v or 'empty'}`)")
-    if PV and CV and PV == CV:
-        r.fail(S, f"Previous release `{prev_ref}` already has version `{PV}`; bump info.version on this branch")
-    if AV != CV:
-        r.fail(S, f"USDM_API.json info.version `{api_v}` does not match the branch version `{CV}`")
+    if not known:
+        r.warn(S, f"Branch version unknown: `{branch or '?'}` is not named `release-<version>`. CI derives "
+                  "CURRENT_VERSION from the branch name, so it would fail on this branch. The branch-version checks "
+                  "(API info.version and UML diagram version against the branch) were NOT run; pass "
+                  "`--branch release-X-Y-Z` to run them.")
+        if PV and AV and PV == AV:
+            r.warn(S, f"USDM_API.json info.version `{api_v}` equals the version on `{prev_ref}`; a release branch "
+                      "must bump it")
     else:
-        r.ok(S, f"USDM_API.json info.version `{api_v}` matches the branch")
-    if UV and CV and not CV.startswith(UV):
-        r.fail(S, f"XMI `USDM` diagram version `{xmi_v}` is not a prefix of `{CV}`; set it in EA and re-export")
-    elif UV:
-        r.ok(S, f"XMI `USDM` diagram version `{xmi_v}` is compatible")
+        if PV and PV == CV:
+            r.fail(S, f"Previous release `{prev_ref}` already has version `{PV}`; bump info.version on this branch")
+        if AV != CV:
+            r.fail(S, f"USDM_API.json info.version `{api_v}` does not match the branch version `{CV}`")
+        else:
+            r.ok(S, f"USDM_API.json info.version `{api_v}` matches the branch")
+        if UV and not CV.startswith(UV):
+            r.fail(S, f"XMI `USDM` diagram version `{xmi_v}` is not a prefix of `{CV}`; set it in EA and re-export")
+        elif UV:
+            r.ok(S, f"XMI `USDM` diagram version `{xmi_v}` is compatible")
     if yaml_v != api_v:
         r.fail(S, f"USDM_API.yaml info.version `{yaml_v}` differs from USDM_API.json `{api_v}`")
     else:
@@ -203,7 +188,7 @@ def check_uml_api(r: U.Report, a: Artifacts, m: U.Model):
             continue
         props, req = set(s.get("properties", {})), set(s.get("required", []))
         for p in m.all_props(cname).values():
-            name = api_name_for(p, props)
+            name = U.api_name_for(p, props)
             if name is None:
                 r.fail(S, f"`{cname}.{p.name}` ({p.type} {p.card}) has no API property")
                 problems += 1
@@ -321,6 +306,25 @@ def run_tools(r: U.Report, a: Artifacts, repo: Path, prev_ref: str, tools: Path,
         shutil.rmtree(work, ignore_errors=True)
 
 
+def branch_from_ref(repo: Path, ref: str) -> str:
+    """Branch name CI would see for a ref: strips refs/heads/, refs/remotes/<remote>/ and <remote>/.
+    A tag or commit id gives back the ref unchanged (and so no release-<version> name)."""
+    for prefix in ("refs/heads/", "refs/remotes/"):
+        if ref.startswith(prefix):
+            ref = ref[len(prefix):]
+            if prefix == "refs/remotes/":
+                return ref.split("/", 1)[1] if "/" in ref else ref
+            return ref
+    try:
+        remotes = U.git(repo, "remote").split()
+    except Exception:
+        remotes = []
+    for rem in remotes:
+        if ref.startswith(rem + "/"):
+            return ref[len(rem) + 1:]
+    return ref
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default=".", help="DDF-RA checkout (default: .)")
@@ -336,7 +340,12 @@ def main():
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
-    branch = args.branch or (args.ref if args.ref else U.git(repo, "rev-parse", "--abbrev-ref", "HEAD"))
+    if args.branch:
+        branch = args.branch
+    elif args.ref:
+        branch = branch_from_ref(repo, args.ref)
+    else:
+        branch = U.git(repo, "rev-parse", "--abbrev-ref", "HEAD")
     a = Artifacts(repo, args.ref)
     r = U.Report(f"USDM release check: `{branch}`" + (f" @ `{args.ref}`" if args.ref else " (working tree)"))
     try:
