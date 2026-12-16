@@ -22,9 +22,8 @@ As a consequence, a rendered SoA from the USDM json file will express the treatm
 -	Each treatment phase is modelled as a separate Epoch distinguishing the 15 mg and 30 mg treatment phase. The corresponding element points to the corresponding treatment stored in the StudyIntervention class.
 -	The following features are described in Table 4 of the protocol and are handled in the USDM json file as described below:
 
-|-----------------------------------------------------------------------|
-| Table 4	text | Handling in USDM json file	| Assumptions and notes |
-|-----------------------------------------------------------------------|
+| Table 4 text | Handling in USDM json file	| Assumptions and notes |
+|--------------|----------------------------|-----------------------|
 
 
 | Outpatient Period (Day 9 to Day 23) may be extended up to an additional 14 days with Investigator approval with adequate supply of study intervention to support daily dosing can be provided, and with record of exact duration of Outpatient Period is recorded; participants will reinitiate the study on Day 23. | Timeline – added to repeat decision of day Day 10-22. See ConditionAssignment_1_4 |	Assumed that the minimum standard set of activities between day 11 and 22 have to be continued during those extra 14 days.|
