@@ -84,31 +84,32 @@ As a consequence, a rendered SoA from the USDM json file will express the treatm
   -	For the prior therapy for Wilson’s disease BC (BiomedicalConcept_19), the concomitant therapy BC is used (BC: C53630). The indication is pre-specified with the Wilson’s disease MedDra code and by pre-specifying the content for the data elements of ‘Start Relative to Reference Period’=Before ("BiomedicalConceptProperty_108") and ‘Reference Start Time Point’=SCREENING ("BiomedicalConceptProperty_109"), we indicate that this is about medication started prior to the screening visit at which this assessment was done.
 -	When a property is a standard in the BC library but is not mentioned in the protocol, it is assumed that the property is irrelevant for the study and/or does not need to be collected. An example of this is the anatomic site for the heart rate (See name=VSLOC_HR). Therefore, we set required and enabled to false in this instantiation of the USDM.
 -	All datatypes specified for BCs are aligned to the datatypes as expressed in the SDTM BC specializations (if specified there). The following datatypes were included
-  -	text
-  -	integer
-  -	datetime
-  -	float
+   -	text
+   -	integer
+   -	datetime
+   -	float
 -	In a few cases, like Magnesium, the BC was only included in the conceptual BC library but not in the BC SDTM specializations. In those cases the test code and test were derived directly from the SDTM terminology.
 -	Specific BC Mapping notes:
-  -	Expected weight units set to kilogram
-  -	Expected height units set to cm
-  -	FSH is measured in serum: page 65
-  -	Vital Signs method for BP and HR mentioned in the Protocol (page 46) but not included in this version of USDM. The requirement could be added as a property though.
+   -	Expected weight units set to kilogram
+   -	Expected height units set to cm
+   -	FSH is measured in serum: page 65
+   -	Vital Signs method for BP and HR mentioned in the Protocol (page 46) but not included in this version of USDM. The requirement could be added as a property though.
 
 ## Activity timelines
 -	Vital Signs position and condition for repetitions are described on page 46 in the protocol. This is further modelled in a timeline (ScheduledTimeline_6) and referred to that out of the corresponding Activity. The actual assessment is therefore referred to from the activity Sub-timeline and added as a separate activity row as well to prevent infinite looping.
 -	Similarly, ECG repeated measurements are described on Page 46 and the corresponding ECG repeats are modelled as an activity timeline (scheduledTimeline_7). The actual set of ECG measurements is grouped in a BC category and referred to from the additional single ECG measurement activity.
 -	The activities of ‘24-hour urine for Cu and Mo’ and ‘feces for Cu and Mo’ seem to overlap with the activity before: ‘Urine and bowel movement monitoring …’. As it is not completely clear if this is the same, all three have been independently mapped which also provides good examples of different approaches:
-  -	‘Urination and bowel movement monitoring, menstruation check’ is modelled with an activity timeline defining variations in overall collection periods.
-  -	’24-hour urine for Cu and Mo’ is modelled with an activity timeline for exactly the 24 hour period.
-  -	‘Feces for Cu and Mo’ is only specified with a corresponding procedure.
+   -	‘Urination and bowel movement monitoring, menstruation check’ is modelled with an activity timeline defining variations in overall collection periods.
+   -	’24-hour urine for Cu and Mo’ is modelled with an activity timeline for exactly the 24 hour period.
+   -	‘Feces for Cu and Mo’ is only specified with a corresponding procedure.
 -	Paragraph 8.2.4.1 describes that bowel movements and urination will be monitored between Day -4 through Day -1, Day 1 through Day 8, and Day 25 through Day 39. A schedule of activities is often not very well covering the collection interval part resulting in confusion about the start and end of an interval. By modelled it in a sub-timeline and thereby including the start and end time points, allows for detailed automation of the information to be collected and for exact monitoring time frames. The timeline with id scheduleTimeline_8 is modelled according to the text in paragraph 8.2.4.1 and includes:
-  -	A start collection timepoint ("ScheduledActivityInstance_115")
-  -	A decision instance directly after to decide the length of the collection interval (4 days, 8 days or 15 days) (ScheduledDecisionInstance_116)
-  -	3 end collection timepoints all referring to the timeline exit for the 4 day, 8 day and 15 day end of collection.
+   -	A start collection timepoint ("ScheduledActivityInstance_115")
+   -	A decision instance directly after to decide the length of the collection interval (4 days, 8 days or 15 days) (ScheduledDecisionInstance_116)
+   -	3 end collection timepoints all referring to the timeline exit for the 4 day, 8 day and 15 day end of collection.
 
 The information in this timeline can be rendered by a solution as follows:
 | Start	Decision|Start|4 Days|8 Days|15 Days|
+|-------------------------------------------|
 | Start Collection||X||||
 | End Collection|4 days ->||X|||		
 ||8 days ->|||X||	
@@ -116,6 +117,7 @@ The information in this timeline can be rendered by a solution as follows:
 This information can be linked to the visit in the main timeline when each interval is started. To allow for a more precise relationship between main timeline and sub-timeline, an extension reference from the end collection instances to the corresponding instances in the main timeline is added with url “//ExtensionLibrary/USDMv4_0/InstanceReferences/v1/EqualsTimingOf”. 
 Note that this is an example extension and not part of the official USDM v4.0 release. Instead of putting crosses at the applicable days, the main SoA may represent it as intervals overarching multiple visits like:
 | Start|Day -4 Through -1|1|2-3|4-7|8|9|
+|--------------------------------------|
 | Light exercise regimen|X|X|X|X|X|X|
 | Urination and bowel movement monitoring, menstruation check|X|<-------------->|| 	
 | 24-hour urine for Cu and Mow|X|X|X|X|X||	
