@@ -22,12 +22,12 @@ The digitization is performed by automated mapping and manual updates and interp
 -	The CDISC pilot study indicates the testing and validation of a Transdermal Therapeutic System (TTS). This is regarded as a device. The text describes 4 patches (2 doses * placebo or active). For blinding purposes every patient always needs to get 2 patches. So, a placebo patch will be added when the dose is not the maximum dose. The 4 patches are stored as 4 medical devices. 
 -	There are 2 products that are included in the patches. The active product with 1.08 mg/cm of active ingredient or the placebo product. Therefore 2 administrable products are specified. The active patches point to the active product and the placebo patches point to the placebo product. 
 -	Figure LZZT.1. on page 9 indicates that the intervention for the high dose group starts at 54 mg (50 cm active patch + 25 cm placebo patch), rises to 81 mg (50 cm active patch + 25 cm active patch) in week 2 and goes down again to the 54 mg dose in week 24. This means that the administration of the 25 cm patch varies throughout the study for this arm. To indicate the order of these administrations, an extension was added indicating the order of administrations. Note that this extension is added to exemplify the solution and it is NOT an official CDISC extension. The CDISC advanced extension training is giving more sight on how extensions should be handled in the USDM model. For this extension we specified the following:
-  - Extension name: Administration Order
-  - Related USDM class: Administration
-  - Extension attribute name: afterAdministration
-  - Extension Element type: valueId Reference
-  - Description: Reference to an administration that is specified for the same study interventation and that has to be completed before the administration described in the instance.
-  - extension url: //ExtensionLibrary/USDMv4_0/AdministrationOrder/v1/afterAdministration
+    - Extension name: Administration Order
+    - Related USDM class: Administration
+    - Extension attribute name: afterAdministration
+    - Extension Element type: valueId Reference
+    - Description: Reference to an administration that is specified for the same study interventation and that has to be completed before the administration described in the instance.
+    - extension url: //ExtensionLibrary/USDMv4_0/AdministrationOrder/v1/afterAdministration
 -	It is assumed that the patches were centrally sourced.
 -	An extra study intervention is specified for the placebo testing at visit 1. Although not specifically mentioned in the protocol, it is assumed the small placebo patch was used for the testing.
 
@@ -52,16 +52,15 @@ The digitization is performed by automated mapping and manual updates and interp
 ## Activities and activity timelines
 -	All activities point either to Child activities, Biomedical Concepts, Biomedical Concept Categories, an activity timeline, or a procedure. 
 -	Surrogates and procedures are added if no Biomedical Concepts were available
--	No standard codelist is available for procedure type. The following standard terms are used in this digitization:
-  -	ADMINISTRATIVE
-  -	SAMPLE COLLECTION
-  -	TREATMENT
-  -	POSITION
-  -	SCAN
-  -	DEVICE
-  -	MONITORING
-  -	SURVEY
-  Note that these types are added as an example and are not representing an official codelist or recommended approach.
+-	No standard codelist is available for procedure type. Note that these types are added as an example and are not representing an official codelist or recommended approach. The following standard terms are used in this digitization:
+    -	ADMINISTRATIVE
+    -	SAMPLE COLLECTION
+    -	TREATMENT
+    -	POSITION
+    -	SCAN
+    -	DEVICE
+    -	MONITORING
+    -	SURVEY
 -	Vital Signs position and condition for repetitions are described on page 34 in the protocol. This is further modelled in a timeline (ScheduledTimeline_3) and referred to that out of the corresponding Activity. The actual assessment is therefore referred to from the activity Sub-timeline and added as a separate activity row as well to prevent infinite looping.
 
 ## Biomedical Concepts
@@ -70,10 +69,10 @@ The digitization is performed by automated mapping and manual updates and interp
 -	In case no Biomedical Concept is available from the CDISC BC library Surrogates were stored in the bCSurrogate class.
 -	Biomedical concepts can be instantiated specifically for the requirements in a study. In this case the information in the protocol is limited so a number of the instantiation details are assumed. Table LZZT.1. indicates however that glucose must be measured in nonfasting state and creatinine should be measured in serum. This is reflected in the instantiated Biomedical Concepts.
 -	All datatypes specified for BCs are aligned to the datatypes as expressed in the SDTM BC specializations (if specified there). The following datatypes were included
-  - text
-  - integer
-  - datetime
-  - float
+    - text
+    - integer
+    - datetime
+    - float
 -	Weight and Height measurements are not specifically mentioned in the protocol. However, it is assumed that they will be part of the physical examination and therefore they are added to the set of biomedical concepts.
 -	Table LZZT.1 mentions thyroid function and other tests which are not noted in the schedule of activities. They are not included in the USDM file.
 -	Biomedical Concepts are available for the ADAS-Cog score in the library. Only the total Word Recognition Summary score was assumed for this study.
