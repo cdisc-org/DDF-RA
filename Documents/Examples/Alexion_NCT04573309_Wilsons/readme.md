@@ -121,7 +121,7 @@ Note that this is an example extension and not part of the official USDM v4.0 re
 | Start|Day -4 Through -1|1|2-3|4-7|8|9|
 |------|-----------------|-|---|---|-|-|
 | Light exercise regimen|X|X|X|X|X|X|
-| Urination and bowel movement monitoring, menstruation check|X|<-------------->|| 	
+| Urination and bowel movement monitoring, menstruation check|X|<--|---|---|-->|| 	
 | 24-hour urine for Cu and Mow|X|X|X|X|X||	
 
 
