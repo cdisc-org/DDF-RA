@@ -32,12 +32,9 @@ The digitization is performed by automated mapping and manual updates and interp
 -	An extra study intervention is specified for the placebo testing at visit 1. Although not specifically mentioned in the protocol, it is assumed the small placebo patch was used for the testing.
 
 ## Population and Cohorts
-- Cohort specific details are specified in the cohort characteristics.
--	The cohorts in this USDM file do not refer to the indication. This is not required when the indication is equal for all cohorts.
--	A minimum and maximum value are required for age ranges in USDM v4.0. Therefore the maximum age is set to 120 years.
--	The sample size is stored as planned enrollment number. If not specifically indicated in the document the planned number of subjects is more likely to be an enrollment than a completion number. The protocol also refers to what they mean with enrolled which indicates that that is how the sample size must be interpreted.
+- A minimum and maximum value are required for age ranges in USDM v4.0. Therefore the maximum age is set to 120 years.
+-	The sample size is stored as planned enrollment number. If not specifically indicated in the document the planned number of subjects is more likely to be an enrollment than a completion number. 
 -	The eligibility criteria numbers as presented in the protocol are stored as the criteria identifiers.
--	Sub categories of eligibility criteria indicated in the protocol like ‘Age’, ‘Type of Participants and Disease Characteristics’ and ‘Sex’, are not stored in this USDM file. Optionally, they can be stored in the notes of the ELigibilityCriterion class or as an extension indicating the subclass.
 
 ## Timelines
 -	The encounters as presented in the Schedule of Activities are exactly stored as is in the USDM representation. The reason for this is:
