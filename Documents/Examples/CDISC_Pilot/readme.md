@@ -38,11 +38,11 @@ The digitization is performed by automated mapping and manual updates and interp
 
 ## Timelines
 -	The encounters as presented in the Schedule of Activities are exactly stored as is in the USDM representation. The reason for this is:
-  -	It enables the rendering of the SoA in the same format as shown in the pdf protocol.
-  -	It directly aligns the visit labels with information to be stored in the encounter class. 
+      -	It enables the rendering of the SoA in the same format as shown in the pdf protocol.
+      -	It directly aligns the visit labels with information to be stored in the encounter class. 
 -	Timing windows are indicated in text and modelled as such in the USDM representation:
-  -	Page 8: The screening process should occur within 2 weeks of randomization (Visit 3 of the study).
-  -	Page 9: Visits 1 through 13 should be scheduled relative to Visit 3 (Week 0 - randomization). Visits 4, 5, 7, 8, and 13 should occur within 3 days of their scheduled date. Visits 9, 10, 11, and 12 should occur within 4 days of their scheduled date.
+      -	Page 8: The screening process should occur within 2 weeks of randomization (Visit 3 of the study).
+      -	Page 9: Visits 1 through 13 should be scheduled relative to Visit 3 (Week 0 - randomization). Visits 4, 5, 7, 8, and 13 should occur within 3 days of their scheduled date. Visits 9, 10, 11, and 12 should occur within 4 days of their scheduled date.
 -	The timing of Visit 2 is not univocal in the protocol. It is planned at week -0.3 which would resolve to Day -2. However, they are supposed to start a 24-hour Ambulatory ECG that needs to be removed at Visit 3 (Week/Day 0). We have modelled the study according to the Day -2 indication.
 -	The ET and RT visit are both related to patients that terminate early. The Early termination timeline is modelled in the timeline with id "ScheduleTimeline_2". As the RT visit relates to the anchor visit of Week 0, week 0 is included in the Early Termination timeline including the corresponding Randomization activity.
 -	As indicated in the footnotes of the SoA, there will be an extra assessments 2 weeks after the visits of Week 8 to Week 20. These are added to the timeline as extra instances pointing to the previous visits which resembles the SoA representation. However, alternatively an extra corresponding encounter can be added to the Encounter class resembling the virtual encounter which may inform the creation of the corresponding SDTM TV domain. 
