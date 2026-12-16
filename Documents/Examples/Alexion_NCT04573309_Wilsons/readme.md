@@ -29,13 +29,18 @@ As a consequence, a rendered SoA from the USDM json file will express the treatm
 |In this study, dosing for ALXN1840 will be initiated at 15 mg once daily for a minimum of 4 weeks, with an increase to 30 mg after 4 weeks, unless there are safety concerns that, in the opinion of the Investigator(s) and/or Alexion, may place participants at undue risk, in which case, patients may remain on the 15 mg/day dose for the duration of the study.|Added this information as an extra condition in the condition class including the relation with the corresponding 30 mg dose administration activity.|	
 | The dose should be decreased or interrupted if any of the relevant Dose Modification criteria are met (Table 7).|Added as notes to the study drug administrations to keep the logical relationship of this information to with the corresponding intervention in the model.| |
 
-## Population and COhorts
+## Population and Cohorts
 -	Cohort specific details are specified in the cohort characteristics.
 -	The cohorts in this USDM file do not refer to the indication. This is not required when the indication is equal for all cohorts.
 - A minimum and maximum value are required for age ranges in USDM v4.0. Therefore the maximum age is set to 120 years.
 - The sample size is stored as planned enrollment number. If not specifically indicated in the document the planned number of subjects is more likely to be an enrollment than a completion number. The protocol also refers to what they mean with enrolled which indicates that that is how the sample size must be interpreted.
 - The eligibility criteria numbers as presented in the protocol are stored as eligibility identifiers.
 -	Sub categories of eligibility criteria indicated in the protocol like ‘Age’, ‘Type of Participants and Disease Characteristics’ and ‘Sex’, are not stored in this version of USDM. They can be stored in the notes of the ELigibilityCriterion class or as an extension indicating the subclass.
+
+## Study Interventions
+-	For this study the 15 mg and 30 mg dosage were modelled as two different interventions. The corresponding study periods refer to these interventions via the StudyElement class.
+-	Only one product is specified in the trial. So both interventions point via their administration to the same Administrable Product.
+-	The Ingredient of the ALXN1840 drug was specified as tetrathiomolybdic acid. This is specified in the substance label. The strength of this active ingredient was specified as 7.8 mg which is specified in the strength class. A second strength for the same substance indicates the amount per mg in the total tablet. 
 
 ## Timelines
 -	The encounters as presented in the Schedule of Activities are exactly stored as is in the USDM representation. The reason for this is:
@@ -45,8 +50,10 @@ As a consequence, a rendered SoA from the USDM json file will express the treatm
 -	The urine collection was digitized as a sub-timeline. 
 -	Note that the time indications in the header like ‘-6 through -5’ and ’10-22’ are indicating repeats of the activities for each of the days included and not a window. Therefore, the scheduledDecisionInstance was added to indicate these repeats.
 -	In case that in the footnotes it is indicated that the referenced assessment only needs to be done in a subset of the study days then a separate scheduledActivityInstance is added for the subset to indicate the applicable timing for that specific activity. This implies that more instances may refer to the same encounter. The referred encounter binds it together but also allows for more granular presentations if needed.
+-	The end of study (EOT) and early termination (ET) visit is often combined in a SoA. This is also exemplified in this study. The EOT should be added as an instance in the main timeline but, as the early termination can be started at any time during the study, it can better be stored as a separate timeline. In this case, the early termination visit still refers to the same visit and encounter as the end of study visit. 
+-	The unscheduled visit is added to the SoA in the protocol but does not include any references to activities. Instead, a footnote indicates that any assessment deemed necessary may be performed. The unscheduled visit can happen at any time during the study and is therefore added as a separate timeline.
 
-## Footntoes
+## Footnotes
 -	All footnotes indicated below the Schedule of Activities tables are included in the conditions class including the ones that are now handled in a more digitized way.
 -	Original SoA indicators for the footnotes are stored as label in the condition class. If there was no SoA indicator in the table, then the label is left empty.
 -	Footnotes (stored in the conditions class) are not HTML formatted. Both options are ok in USDM. However, if HTML like symbols are used then the CORE rules might give an error, also it is advised for a solution to use HTML formatting in order to enable complex formatting like special characters and bulleting and numbering. 
@@ -124,5 +131,15 @@ Note that this is an example extension and not part of the official USDM v4.0 re
 | Urination and bowel movement monitoring, menstruation check|X|<--|---|---|-->|| 	
 | 24-hour urine for Cu and Mow|X|X|X|X|X||	
 
-
+## CORE validation
+Some errors and warnings are produced when running the full set of USDM rules on the sample files which are due to the full coverage of the study design
+-	WARNING: There is not a one-to-one relationship between code and decode within a codeSytem and corresponding codeSystemVersion.
+    -	The preferred term and submission term might be different. This may cause inconsistencies when they are used for different purposes in the USDM. An example is that the same code is used for the __Test variable and the __TESTCD variable but the decode/submission value is different for both properties.
+-	WARNING: More than one code system version is used for the code system.
+    -	The Biomedical Concepts have their own version date and also different coding system versions might be applicable to different areas in the USDM.
+-	WARNING: The biomedical concept category does not have any members or children. The Biomedical Concepts of 4 categories are not yet covered. As the corresponding tests are not detailed in the protocol, this example does not yet include the expected biomedical concepts for:
+    -	Drug Screen
+    -	Virology
+    -	Urine Microscopy
+    -	Urine Bacteria
 
