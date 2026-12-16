@@ -879,8 +879,8 @@ def main():
                 w("| " + " | ".join(str(row[c]).replace("|", "\\|") for c in cols) + " |")
             w("")
             w("For each coded attribute, add the codelist to `DDF valid value sets` if it is a new DDF "
-              "codelist, and record the change in `USDM_CT_Changes.xlsx`. The `ncit-concept-resolver` agent can "
-              "look up candidate C-codes and definitions.\n")
+              "codelist, and record the change in `USDM_CT_Changes.xlsx`. Candidate C-codes and "
+              "definitions can be looked up in the NCI Thesaurus (EVS Explore).\n")
         if args.csv and all_rows:
             with open(args.csv, "w", newline="", encoding="utf-8") as f:
                 wr = csv.DictWriter(f, fieldnames=cols)

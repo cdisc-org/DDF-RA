@@ -48,7 +48,6 @@ with the failures that block CI (checks 1 and 2).
 `--tools` copies the tools checkout to a temporary folder and never writes to the DDF-RA
 repository. If its requirements are not installed, one way to run it is
 `uv run --no-project --with-requirements <tools>/requirements.txt python -I release_check.py --tools <tools>`.
-In the Claude Code sandbox, set `UV_CACHE_DIR="$TMPDIR/uvcache"` first.
 
 ## What each check means and how to fix it
 
@@ -56,8 +55,8 @@ In the Claude Code sandbox, set `UV_CACHE_DIR="$TMPDIR/uvcache"` first.
    hyphens). The branch must be `release-<version>`; `info.version` in USDM_API.json must equal
    it and differ from the previous release; the XMI `USDM` diagram version must be a prefix of
    it. It also checks the YAML `info.version`, and warns when the `.qea` diagram version differs
-   from the XMI. That has happened: for 4.0.0 the XMI was set to `4.0.0` while the `.qea` still
-   says `3.13`, so a fresh export from EA would undo it.
+   from the XMI. A version set in the XMI alone is undone by the next export from EA, which
+   writes whatever the `.qea` holds.
    *Fix:* bump `info.version` in both API files; set the `USDM` diagram version in EA, then export.
 2. **UML export.** Compares the `USDM` package of the `.qea` (SQLite) with the committed `.xmi`.
    Any difference means the XMI was not re-exported, so CI and DDF-RA-Tools cannot see the change.

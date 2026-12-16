@@ -70,8 +70,8 @@ what the other two need from the UML change and drafts it.
 4. **CT rows.** Don't write the CT workbook from a script; it is curated and openpyxl loses
    formatting. Give the user the section 4 table or the CSV to paste in Excel. Each row must go
    after its entity's `Entity` row. Every `TBD` needs a C-code, preferred name and definition, and
-   every coded attribute needs a codelist (`Y (<C-code>)`). Offer the `ncit-concept-resolver`
-   agent for candidate C-codes and definitions, and say that the final terminology needs the CT
+   every coded attribute needs a codelist (`Y (<C-code>)`). Candidate C-codes and definitions can
+   be looked up in the NCI Thesaurus (EVS Explore); say that the final terminology needs the CT
    team's review.
 
 5. **Verify.** Run the `usdm-release-check` skill. After the API is applied, its checks 3 (JSON vs
