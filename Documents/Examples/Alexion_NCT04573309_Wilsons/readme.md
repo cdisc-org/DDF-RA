@@ -114,8 +114,10 @@ The information in this timeline can be rendered by a solution as follows:
 | End Collection|4 days ->||X|||		
 ||8 days ->|||X||	
 ||15 days ->||||X|
+
 This information can be linked to the visit in the main timeline when each interval is started. To allow for a more precise relationship between main timeline and sub-timeline, an extension reference from the end collection instances to the corresponding instances in the main timeline is added with url “//ExtensionLibrary/USDMv4_0/InstanceReferences/v1/EqualsTimingOf”. 
 Note that this is an example extension and not part of the official USDM v4.0 release. Instead of putting crosses at the applicable days, the main SoA may represent it as intervals overarching multiple visits like:
+
 | Start|Day -4 Through -1|1|2-3|4-7|8|9|
 |------|-----------------|-|---|---|-|-|
 | Light exercise regimen|X|X|X|X|X|X|
