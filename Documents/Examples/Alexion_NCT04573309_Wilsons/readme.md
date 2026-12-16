@@ -22,12 +22,10 @@ As a consequence, a rendered SoA from the USDM json file will express the treatm
 -	Each treatment phase is modelled as a separate Epoch distinguishing the 15 mg and 30 mg treatment phase. The corresponding element points to the corresponding treatment stored in the StudyIntervention class.
 -	The following features are described in Table 4 of the protocol and are handled in the USDM json file as described below:
 
-| Table 4 text | Handling in USDM json file	| Assumptions and notes |
-|--------------|----------------------------|-----------------------|
-
-
+| Protocol Table 4 text | Handling in USDM json file	| Assumptions and notes |
+|-----------------------|----------------------------|-----------------------|
 | Outpatient Period (Day 9 to Day 23) may be extended up to an additional 14 days with Investigator approval with adequate supply of study intervention to support daily dosing can be provided, and with record of exact duration of Outpatient Period is recorded; participants will reinitiate the study on Day 23. | Timeline – added to repeat decision of day Day 10-22. See ConditionAssignment_1_4 |	Assumed that the minimum standard set of activities between day 11 and 22 have to be continued during those extra 14 days.|
-|--------------------------------------------------------------------|
+|-----------------------|----------------------------|-----------------------|
 
 Participants may be checked in on Day 22 rather than Day 23 at the Investigator discretion. 	Moved Admission to a separate timepoint and added a window of Day 22-23.	Assumed that all other activities specified for Day 23 should still be planned for Day 23 if the admission is already on Day 22.
 In this study, dosing for ALXN1840 will be initiated at 15 mg once daily for a minimum of 4 weeks, with an increase to 30 mg after 4 weeks, unless there are safety concerns that, in the opinion of the Investigator(s) and/or Alexion, may place participants at undue risk, in which case, patients may remain on the 15 mg/day dose for the duration of the study. 
