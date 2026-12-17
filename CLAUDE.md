@@ -52,7 +52,23 @@ The workflow fails unless the version numbers line up (dots become hyphens, e.g.
 - The UML `USDM` diagram version must be a prefix of that version.
 - `info.version` in the previous branch's `USDM_API.json` must differ from the current version.
 
-To run it locally (from the workflow file's own comment):
+Because the workflow runs on every branch except `main`, pushing a changed model file to a topic branch (one not
+named `release-<version>`, such as a `dev-…` or `review/…` branch) also starts it, and it then fails the version
+check. That failure is expected; the check that matters is the one on the release branch after the merge.
+
+On a new release branch, bump `info.version` in `USDM_API.json` and `USDM_API.yaml`, and the `USDM` diagram version
+in the UML, before pushing model changes. Set the diagram version in Enterprise Architect, then export the XMI. Don't
+edit the version in the XMI alone: the next export writes whatever the `.qea` holds and undoes it.
+
+Before pushing, run the `usdm-release-check` skill (`.claude/skills/usdm-release-check/`). It recomputes the values
+CI compares (including the `.qea` diagram version), and also checks XMI export drift, JSON/YAML sync and UML coverage
+in the API and CT:
+
+```bash
+python3 -I .claude/skills/usdm-release-check/scripts/release_check.py
+```
+
+To run the workflow itself locally (from the workflow file's own comment):
 `gh act workflow_dispatch -P ubuntu-latest=catthehacker/ubuntu:act-latest --secret-file ../DDF-RA-Actions/my.secrets`
 
 ## Other content
@@ -67,6 +83,6 @@ To run it locally (from the workflow file's own comment):
 
 ## Working conventions
 
-- Release work happens on `release-X-Y-Z` branches, and `main` holds the published release. Recent history shows commits that touch multiple deliverables for a single release step (e.g. "Updated CORE rules with last changes for v4").
+- Release work happens on `release-X-Y-Z` branches, and `main` holds the published release.
 - Use Python (`openpyxl`/`pandas`) for read-only inspection of `.xlsx`. Don't rewrite curated workbooks programmatically unless asked, because that can lose formatting.
 - `Deliverables/UML/USDM_UML.xmi` (~1.8 MB) and `USDM_API.json` are large. Query them (`jq`, `xmlstarlet`, Python) rather than reading them whole.
