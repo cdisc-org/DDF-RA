@@ -3,7 +3,7 @@
   "info": {
     "title": "DDF USDM API",
     "description": "A simple TransCelerate Digital Data Flow (DDF) Study Definitions Repository API.",
-    "version": "4.0.0"
+    "version": "4.1.0"
   },
   "paths": {
     "/v4/studyDefinitions": {
@@ -39,15 +39,23 @@
           },
           "400": {
             "description": "Bad Request",
-            "status_code": "string",
-            "detail": "string",
-            "message": "string"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
             "description": "Unauthorized",
-            "status_code": "string",
-            "detail": "string",
-            "message": "string"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -105,16 +113,24 @@
             }
           },
           "400": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -158,16 +174,24 @@
             }
           },
           "400": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -217,16 +241,24 @@
             }
           },
           "400": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -284,16 +316,24 @@
             }
           },
           "400": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "status_code": "string",
-            "detail": "string",
-            "message": "string",
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -2803,6 +2843,88 @@
         ],
         "title": "BiospecimenRetention"
       },
+      "Blinding-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Input"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "isBlinded": {
+            "type": "boolean",
+            "title": "Isblinded"
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "Blinding"
+            ],
+            "const": "Blinding",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "isBlinded",
+          "instanceType"
+        ],
+        "title": "Blinding"
+      },
+      "Blinding-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Output"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "isBlinded": {
+            "type": "boolean",
+            "title": "Isblinded"
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "Blinding"
+            ],
+            "const": "Blinding",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "isBlinded",
+          "instanceType"
+        ],
+        "title": "Blinding"
+      },
       "Characteristic-Input": {
         "properties": {
           "id": {
@@ -4511,6 +4633,29 @@
         ],
         "title": "Endpoint"
       },
+      "ErrorResponse": {
+        "properties": {
+          "status_code": {
+            "type": "string",
+            "title": "Status Code"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status_code",
+          "detail",
+          "message"
+        ],
+        "title": "ErrorResponse"
+      },
       "Estimand-Input": {
         "properties": {
           "id": {
@@ -5710,6 +5855,130 @@
         ],
         "title": "IntercurrentEvent"
       },
+      "InterventionAssignment-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Input"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "assignmentMethod": {
+            "$ref": "#/components/schemas/Code-Input"
+          },
+          "otherMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Othermethod"
+          },
+          "randomizationType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Randomizationtype"
+          },
+          "isStratified": {
+            "type": "boolean",
+            "title": "Isstratified"
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "InterventionAssignment"
+            ],
+            "const": "InterventionAssignment",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "assignmentMethod",
+          "isStratified",
+          "instanceType"
+        ],
+        "title": "InterventionAssignment"
+      },
+      "InterventionAssignment-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Output"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "assignmentMethod": {
+            "$ref": "#/components/schemas/Code-Output"
+          },
+          "otherMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Othermethod"
+          },
+          "randomizationType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Randomizationtype"
+          },
+          "isStratified": {
+            "type": "boolean",
+            "title": "Isstratified"
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "InterventionAssignment"
+            ],
+            "const": "InterventionAssignment",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "assignmentMethod",
+          "isStratified",
+          "instanceType"
+        ],
+        "title": "InterventionAssignment"
+      },
       "InterventionalStudyDesign-Input": {
         "properties": {
           "id": {
@@ -5911,6 +6180,14 @@
             "title": "Analysispopulations",
             "default": []
           },
+          "safetyEventReportingRules": {
+            "items": {
+              "$ref": "#/components/schemas/SafetyEventReportingRule-Input"
+            },
+            "type": "array",
+            "title": "Safetyeventreportingrules",
+            "default": []
+          },
           "notes": {
             "items": {
               "$ref": "#/components/schemas/CommentAnnotation-Input"
@@ -5948,6 +6225,12 @@
               }
             ]
           },
+          "controlType": {
+            "$ref": "#/components/schemas/Code-Input"
+          },
+          "interventionAssignment": {
+            "$ref": "#/components/schemas/InterventionAssignment-Input"
+          },
           "instanceType": {
             "type": "string",
             "enum": [
@@ -5968,6 +6251,8 @@
           "population",
           "eligibilityCriteria",
           "model",
+          "controlType",
+          "interventionAssignment",
           "instanceType"
         ],
         "title": "InterventionalStudyDesign"
@@ -6173,6 +6458,14 @@
             "title": "Analysispopulations",
             "default": []
           },
+          "safetyEventReportingRules": {
+            "items": {
+              "$ref": "#/components/schemas/SafetyEventReportingRule-Output"
+            },
+            "type": "array",
+            "title": "Safetyeventreportingrules",
+            "default": []
+          },
           "notes": {
             "items": {
               "$ref": "#/components/schemas/CommentAnnotation-Output"
@@ -6210,6 +6503,12 @@
               }
             ]
           },
+          "controlType": {
+            "$ref": "#/components/schemas/Code-Output"
+          },
+          "interventionAssignment": {
+            "$ref": "#/components/schemas/InterventionAssignment-Output"
+          },
           "instanceType": {
             "type": "string",
             "enum": [
@@ -6230,91 +6529,11 @@
           "population",
           "eligibilityCriteria",
           "model",
+          "controlType",
+          "interventionAssignment",
           "instanceType"
         ],
         "title": "InterventionalStudyDesign"
-      },
-      "Masking-Input": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Id"
-          },
-          "extensionAttributes": {
-            "items": {
-              "$ref": "#/components/schemas/ExtensionAttribute-Input"
-            },
-            "type": "array",
-            "title": "Extensionattributes",
-            "default": []
-          },
-          "text": {
-            "type": "string",
-            "title": "Text"
-          },
-          "isMasked": {
-            "type": "boolean",
-            "title": "Ismasked"
-          },
-          "instanceType": {
-            "type": "string",
-            "enum": [
-              "Masking"
-            ],
-            "const": "Masking",
-            "title": "Instancetype"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "text",
-          "isMasked",
-          "instanceType"
-        ],
-        "title": "Masking"
-      },
-      "Masking-Output": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Id"
-          },
-          "extensionAttributes": {
-            "items": {
-              "$ref": "#/components/schemas/ExtensionAttribute-Output"
-            },
-            "type": "array",
-            "title": "Extensionattributes",
-            "default": []
-          },
-          "text": {
-            "type": "string",
-            "title": "Text"
-          },
-          "isMasked": {
-            "type": "boolean",
-            "title": "Ismasked"
-          },
-          "instanceType": {
-            "type": "string",
-            "enum": [
-              "Masking"
-            ],
-            "const": "Masking",
-            "title": "Instancetype"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "text",
-          "isMasked",
-          "instanceType"
-        ],
-        "title": "Masking"
       },
       "MedicalDevice-Input": {
         "properties": {
@@ -7337,6 +7556,14 @@
             "title": "Analysispopulations",
             "default": []
           },
+          "safetyEventReportingRules": {
+            "items": {
+              "$ref": "#/components/schemas/SafetyEventReportingRule-Input"
+            },
+            "type": "array",
+            "title": "Safetyeventreportingrules",
+            "default": []
+          },
           "notes": {
             "items": {
               "$ref": "#/components/schemas/CommentAnnotation-Input"
@@ -7593,6 +7820,14 @@
             },
             "type": "array",
             "title": "Analysispopulations",
+            "default": []
+          },
+          "safetyEventReportingRules": {
+            "items": {
+              "$ref": "#/components/schemas/SafetyEventReportingRule-Output"
+            },
+            "type": "array",
+            "title": "Safetyeventreportingrules",
             "default": []
           },
           "notes": {
@@ -8757,6 +8992,354 @@
           "instanceType"
         ],
         "title": "ResponseCode"
+      },
+      "SafetyEventReportingRule-Input": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Input"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "eventTypes": {
+            "items": {
+              "$ref": "#/components/schemas/Code-Input"
+            },
+            "type": "array",
+            "title": "Eventtypes"
+          },
+          "otherEventType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Othereventtype"
+          },
+          "situationalScope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situationalscope"
+          },
+          "reportingPeriodStart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodstart"
+          },
+          "reportingPeriodEnd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodend"
+          },
+          "reportingTimeFrame": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingtimeframe"
+          },
+          "reportingMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingmethod"
+          },
+          "backupReportingMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backupreportingmethod"
+          },
+          "reportingPeriodStartInstanceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodstartinstanceid"
+          },
+          "reportingPeriodEndInstanceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodendinstanceid"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/CommentAnnotation-Input"
+            },
+            "type": "array",
+            "title": "Notes",
+            "default": []
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "SafetyEventReportingRule"
+            ],
+            "const": "SafetyEventReportingRule",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "eventTypes",
+          "instanceType"
+        ],
+        "title": "SafetyEventReportingRule"
+      },
+      "SafetyEventReportingRule-Output": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "extensionAttributes": {
+            "items": {
+              "$ref": "#/components/schemas/ExtensionAttribute-Output"
+            },
+            "type": "array",
+            "title": "Extensionattributes",
+            "default": []
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "eventTypes": {
+            "items": {
+              "$ref": "#/components/schemas/Code-Output"
+            },
+            "type": "array",
+            "title": "Eventtypes"
+          },
+          "otherEventType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Othereventtype"
+          },
+          "situationalScope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situationalscope"
+          },
+          "reportingPeriodStart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodstart"
+          },
+          "reportingPeriodEnd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodend"
+          },
+          "reportingTimeFrame": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingtimeframe"
+          },
+          "reportingMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingmethod"
+          },
+          "backupReportingMethod": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backupreportingmethod"
+          },
+          "reportingPeriodStartInstanceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodstartinstanceid"
+          },
+          "reportingPeriodEndInstanceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportingperiodendinstanceid"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/CommentAnnotation-Output"
+            },
+            "type": "array",
+            "title": "Notes",
+            "default": []
+          },
+          "instanceType": {
+            "type": "string",
+            "enum": [
+              "SafetyEventReportingRule"
+            ],
+            "const": "SafetyEventReportingRule",
+            "title": "Instancetype"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "eventTypes",
+          "instanceType"
+        ],
+        "title": "SafetyEventReportingRule"
       },
       "ScheduleTimeline-Input": {
         "properties": {
@@ -12307,10 +12890,10 @@
             "title": "Organizationids",
             "default": []
           },
-          "masking": {
+          "blinding": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Masking-Input"
+                "$ref": "#/components/schemas/Blinding-Input"
               },
               {
                 "type": "null"
@@ -12412,10 +12995,10 @@
             "title": "Organizationids",
             "default": []
           },
-          "masking": {
+          "blinding": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Masking-Output"
+                "$ref": "#/components/schemas/Blinding-Output"
               },
               {
                 "type": "null"
