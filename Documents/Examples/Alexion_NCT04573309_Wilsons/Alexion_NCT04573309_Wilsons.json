@@ -2697,7 +2697,7 @@
                     "name": "CALL1",
                     "label": "Monitoring Call",
                     "description": "",
-                    "procedureType": "",
+                    "procedureType": "VISIT",
                     "code": {
                       "id": "Code_92_2",
                       "extensionAttributes": [],
@@ -2740,7 +2740,7 @@
                       "id": "Code_283",
                       "extensionAttributes": [],
                       "code": "61871000000107",
-                      "codeSystem": "http://snomed.info/sct",
+                      "codeSystem": "SNOMED",
                       "codeSystemVersion": "2025-02-01",
                       "decode": "Eligibility for treatment",
                       "instanceType": "Code"
@@ -2780,7 +2780,7 @@
                       "id": "Code_284",
                       "extensionAttributes": [],
                       "code": "398780007",
-                      "codeSystem": "http://snomed.info/sct",
+                      "codeSystem": "SNOMED",
                       "codeSystemVersion": "2025-02-01",
                       "decode": "Contraception education",
                       "instanceType": "Code"
@@ -3550,7 +3550,7 @@
                       "decode": "Provision of home-delivered meals",
                       "instanceType": "Code"
                     },
-                    "studyInterventionId": "",
+                    "studyInterventionId": null,
                     "notes": [],
                     "instanceType": "Procedure"
                   }
@@ -3588,7 +3588,7 @@
                       "decode": "Exercise regime",
                       "instanceType": "Code"
                     },
-                    "studyInterventionId": "",
+                    "studyInterventionId": null,
                     "notes": [],
                     "instanceType": "Procedure"
                   }
@@ -3903,7 +3903,7 @@
                     "name": "STOOLCOLSTART",
                     "label": "Stool Collection ",
                     "description": "Start Stool collection.",
-                    "procedureType": "",
+                    "procedureType": "SAMPLE COLLECTION",
                     "code": {
                       "id": "Code_738",
                       "extensionAttributes": [],
@@ -3923,7 +3923,7 @@
                     "name": "MENSES_CHK_START",
                     "label": "Menstruation Check",
                     "description": "Start menstruation check.",
-                    "procedureType": "",
+                    "procedureType": "SAMPLE COLLECTION",
                     "code": {
                       "id": "Code_739",
                       "extensionAttributes": [],
@@ -3952,7 +3952,7 @@
                 "label": "End Monitoring",
                 "description": "End of Bowel and Urine Monitoring",
                 "previousId": "Activity_51",
-                "nextId": "",
+                "nextId": null,
                 "childIds": [],
                 "definedProcedures": [
                   {
@@ -4375,7 +4375,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_550",
                       "extensionAttributes": [],
@@ -4418,7 +4418,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_552",
                       "extensionAttributes": [],
@@ -4461,7 +4461,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_554",
                       "extensionAttributes": [],
@@ -4504,7 +4504,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_556",
                       "extensionAttributes": [],
@@ -4547,7 +4547,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_558",
                       "extensionAttributes": [],
@@ -4590,7 +4590,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_560",
                       "extensionAttributes": [],
@@ -4633,7 +4633,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_562",
                       "extensionAttributes": [],
@@ -4676,7 +4676,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_564a",
                       "extensionAttributes": [],
@@ -4697,7 +4697,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_564b",
                       "extensionAttributes": [],
@@ -4718,7 +4718,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_564c",
                       "extensionAttributes": [],
@@ -4739,7 +4739,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_564d",
                       "extensionAttributes": [],
@@ -4760,7 +4760,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_564e",
                       "extensionAttributes": [],
@@ -4803,7 +4803,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_566",
                       "extensionAttributes": [],
@@ -4846,7 +4846,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_568",
                       "extensionAttributes": [],
@@ -4889,7 +4889,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_570",
                       "extensionAttributes": [],
@@ -4932,7 +4932,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_572",
                       "extensionAttributes": [],
@@ -4975,7 +4975,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_574",
                       "extensionAttributes": [],
@@ -5018,7 +5018,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_576",
                       "extensionAttributes": [],
@@ -5692,72 +5692,6 @@
                     "instanceType": "Timing"
                   },
                   {
-                    "id": "Timing_17",
-                    "extensionAttributes": [],
-                    "name": "TIM17",
-                    "label": "Day 6",
-                    "description": "Timing for day 6",
-                    "type": {
-                      "id": "Code_71",
-                      "extensionAttributes": [],
-                      "code": "C201356",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "After",
-                      "instanceType": "Code"
-                    },
-                    "value": "P5D",
-                    "valueLabel": "5 Days",
-                    "relativeToFrom": {
-                      "id": "Code_72",
-                      "extensionAttributes": [],
-                      "code": "C201355",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "Start to Start",
-                      "instanceType": "Code"
-                    },
-                    "relativeFromScheduledInstanceId": "ScheduledActivityInstance_30",
-                    "relativeToScheduledInstanceId": "ScheduledActivityInstance_25",
-                    "windowLower": null,
-                    "windowUpper": null,
-                    "windowLabel": "",
-                    "instanceType": "Timing"
-                  },
-                  {
-                    "id": "Timing_18",
-                    "extensionAttributes": [],
-                    "name": "TIM18",
-                    "label": "Day 7",
-                    "description": "Timing for day 7",
-                    "type": {
-                      "id": "Code_73",
-                      "extensionAttributes": [],
-                      "code": "C201356",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "After",
-                      "instanceType": "Code"
-                    },
-                    "value": "P6D",
-                    "valueLabel": "6 Days",
-                    "relativeToFrom": {
-                      "id": "Code_74",
-                      "extensionAttributes": [],
-                      "code": "C201355",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "Start to Start",
-                      "instanceType": "Code"
-                    },
-                    "relativeFromScheduledInstanceId": "ScheduledActivityInstance_31",
-                    "relativeToScheduledInstanceId": "ScheduledActivityInstance_25",
-                    "windowLower": null,
-                    "windowUpper": null,
-                    "windowLabel": "",
-                    "instanceType": "Timing"
-                  },
-                  {
                     "id": "Timing_19",
                     "extensionAttributes": [],
                     "name": "TIM19",
@@ -6345,39 +6279,6 @@
                       "instanceType": "Code"
                     },
                     "relativeFromScheduledInstanceId": "ScheduledActivityInstance_58",
-                    "relativeToScheduledInstanceId": "ScheduledActivityInstance_25",
-                    "windowLower": null,
-                    "windowUpper": null,
-                    "windowLabel": "",
-                    "instanceType": "Timing"
-                  },
-                  {
-                    "id": "Timing_46",
-                    "extensionAttributes": [],
-                    "name": "TIM46",
-                    "label": "Day 35",
-                    "description": "Timing for day 35",
-                    "type": {
-                      "id": "Code_129",
-                      "extensionAttributes": [],
-                      "code": "C201356",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "After",
-                      "instanceType": "Code"
-                    },
-                    "value": "P34D",
-                    "valueLabel": "34 Days",
-                    "relativeToFrom": {
-                      "id": "Code_130",
-                      "extensionAttributes": [],
-                      "code": "C201355",
-                      "codeSystem": "http://www.cdisc.org",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "Start to Start",
-                      "instanceType": "Code"
-                    },
-                    "relativeFromScheduledInstanceId": "ScheduledActivityInstance_59",
                     "relativeToScheduledInstanceId": "ScheduledActivityInstance_25",
                     "windowLower": null,
                     "windowUpper": null,
@@ -8075,7 +7976,7 @@
                 "description": "Models the start and end point of a collection interval.",
                 "mainTimeline": false,
                 "entryCondition": "Time points are relative to dosing (0 hours).",
-                "entryId": "ScheduledActivityInstance_3",
+                "entryId": "ScheduledActivityInstance_104",
                 "exits": [
                   {
                     "id": "ScheduleTimelineExit_4",
@@ -8174,7 +8075,7 @@
                     "name": "END_COL",
                     "label": "End Collection",
                     "description": "",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -8378,7 +8279,7 @@
                     "label": "Repeat Measurement?",
                     "description": "",
                     "defaultConditionId": "ScheduledActivityInstance_109",
-                    "epochId": "",
+                    "epochId": null,
                     "instanceType": "ScheduledDecisionInstance",
                     "conditionAssignments": [
                       {
@@ -8396,7 +8297,7 @@
                     "name": "END_VS",
                     "label": "Terminate timeline",
                     "description": "No activities related - this instance is added to indicate the end of the timeline.",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -8647,7 +8548,7 @@
                     "label": "Repeat Measurement?",
                     "description": "",
                     "defaultConditionId": "ScheduledActivityInstance_114",
-                    "epochId": "",
+                    "epochId": null,
                     "instanceType": "ScheduledDecisionInstance",
                     "conditionAssignments": [
                       {
@@ -8665,7 +8566,7 @@
                     "name": "END_ECG",
                     "label": "Terminate timeline",
                     "description": "No activities related - this instance is added to indicate the end of the timeline.",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -8884,7 +8785,7 @@
                     "label": "Collection length",
                     "description": "",
                     "defaultConditionId": "ScheduledActivityInstance_117",
-                    "epochId": "",
+                    "epochId": null,
                     "instanceType": "ScheduledDecisionInstance",
                     "conditionAssignments": [
                       {
@@ -8924,7 +8825,7 @@
                     "name": "DAY4",
                     "label": "End Monitoring Day -1",
                     "description": "End collection interval of 15 days (Day -4 - Day -1)",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -8955,7 +8856,7 @@
                     "name": "DAY8",
                     "label": "End Monitoring Day 8",
                     "description": "End collection interval of 8 days (Day 1 - Day 8)",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -8986,7 +8887,7 @@
                     "name": "DAY8_1",
                     "label": "End Monitoring Day 15",
                     "description": "End collection interval of 15 days (Day 25 - Day 39)",
-                    "defaultConditionId": "",
+                    "defaultConditionId": null,
                     "epochId": null,
                     "instanceType": "ScheduledActivityInstance",
                     "timelineId": null,
@@ -11353,7 +11254,7 @@
                   "standardCodeAliases": [],
                   "instanceType": "AliasCode"
                 },
-                "administrableProductId": "AdmProd_1",
+                "administrableProductId": "Admin_Prod_1",
                 "medicalDeviceId": null,
                 "notes": [
                   {
@@ -11512,7 +11413,7 @@
                   "standardCodeAliases": [],
                   "instanceType": "AliasCode"
                 },
-                "administrableProductId": "AdmProd_1",
+                "administrableProductId": "Admin_Prod_1",
                 "medicalDeviceId": null,
                 "notes": [
                   {
@@ -14469,7 +14370,7 @@
                     "code": {
                       "id": "Code_690_1",
                       "extensionAttributes": [],
-                      "code": "C49678",
+                      "code": "C25298",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Systolic Blood Pressure",
@@ -15652,7 +15553,7 @@
                     "code": {
                       "id": "Code_370a",
                       "extensionAttributes": [],
-                      "code": "C70666",
+                      "code": "C41338",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MILD",
@@ -15669,7 +15570,7 @@
                     "code": {
                       "id": "Code_370b",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41339",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MODERATE",
@@ -15686,7 +15587,7 @@
                     "code": {
                       "id": "Code_370c",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41340",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "SEVERE",
@@ -18886,9 +18787,9 @@
                     {
                       "id": "8765c279-4c0f-4cc1-ae37-86ec954be42b",
                       "code": "8601-7",
-                      "codeSystem": "http://loinc.org/",
-                      "codeSystemVersion": "2026-03-27",
-                      "decode": "",
+                      "codeSystem": "LOINC",
+                      "codeSystemVersion": "2.82",
+                      "decode": "EKG impression",
                       "instanceType": "Code"
                     }
                   ],
@@ -22532,13 +22433,13 @@
                   {
                     "id": "ResponseCode_808_2",
                     "extensionAttributes": [],
-                    "name": "LBTESTCD_KCREAT",
+                    "name": "LBTESTCD_CREAT",
                     "label": "",
                     "isEnabled": true,
                     "code": {
                       "id": "Code_269_9",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64547",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "CREAT",
@@ -22580,7 +22481,7 @@
                     "code": {
                       "id": "Code_269_10",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64547",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Creatinine",
@@ -23004,7 +22905,7 @@
                     "code": {
                       "id": "Code_269_13",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64489",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Creatine Kinase",
@@ -25972,7 +25873,7 @@
                     "code": {
                       "id": "Code_269_34",
                       "extensionAttributes": [],
-                      "code": "C64847",
+                      "code": "C64432",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Alkaline Phosphatase",
@@ -27675,7 +27576,7 @@
                     "code": {
                       "id": "Code_269_46",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64858",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Protein",
@@ -32227,7 +32128,7 @@
                     "code": {
                       "id": "Code_269_76",
                       "extensionAttributes": [],
-                      "code": "C51946",
+                      "code": "C64797",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Ery. Mean Corpuscular Hemoglobin",
@@ -32582,7 +32483,7 @@
                     "code": {
                       "id": "Code_269_78",
                       "extensionAttributes": [],
-                      "code": "C51946",
+                      "code": "C63321",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Neutrophils",
@@ -38348,7 +38249,7 @@
                     "code": {
                       "id": "Code_269_115",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64858",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Protein",
