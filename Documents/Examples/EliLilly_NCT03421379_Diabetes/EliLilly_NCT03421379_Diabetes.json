@@ -961,7 +961,7 @@
                 "biomedicalConceptIds": [],
                 "bcCategoryIds": [],
                 "bcSurrogateIds": [],
-                "timelineId": "",
+                "timelineId": null,
                 "notes": [],
                 "instanceType": "Activity"
               },
@@ -1037,7 +1037,7 @@
                 "biomedicalConceptIds": [],
                 "bcCategoryIds": [],
                 "bcSurrogateIds": [],
-                "timelineId": "",
+                "timelineId": null,
                 "notes": [],
                 "instanceType": "Activity"
               },
@@ -1640,7 +1640,7 @@
                 "label": "Weight",
                 "description": "Weight",
                 "previousId": "Activity_32",
-                "nextId": "",
+                "nextId": null,
                 "childIds": [],
                 "definedProcedures": [],
                 "biomedicalConceptIds": [
@@ -2145,7 +2145,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_526",
                       "extensionAttributes": [],
@@ -2188,7 +2188,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_528",
                       "extensionAttributes": [],
@@ -2231,7 +2231,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_530",
                       "extensionAttributes": [],
@@ -2274,7 +2274,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_532",
                       "extensionAttributes": [],
@@ -2317,7 +2317,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_534",
                       "extensionAttributes": [],
@@ -2360,7 +2360,7 @@
                     "dictionaryId": null,
                     "notes": [],
                     "instanceType": "Endpoint",
-                    "purpose": "",
+                    "purpose": "not defined",
                     "level": {
                       "id": "Code_536",
                       "extensionAttributes": [],
@@ -7661,7 +7661,7 @@
                       "code": "8601-7",
                       "codeSystem": "http://loinc.org/",
                       "codeSystemVersion": "2026-03-27",
-                      "decode": "",
+                      "decode": "EKG Impression",
                       "instanceType": "Code"
                     }
                   ],
@@ -11363,7 +11363,7 @@
                     "code": {
                       "id": "Code_370a",
                       "extensionAttributes": [],
-                      "code": "C70666",
+                      "code": "C41338",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MILD",
@@ -11380,7 +11380,7 @@
                     "code": {
                       "id": "Code_370b",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41339",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MODERATE",
@@ -11397,7 +11397,7 @@
                     "code": {
                       "id": "Code_370c",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41340",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "SEVERE",
@@ -12512,7 +12512,7 @@
                     "code": {
                       "id": "Code_370a_1",
                       "extensionAttributes": [],
-                      "code": "C70666",
+                      "code": "C41338",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MILD",
@@ -12529,7 +12529,7 @@
                     "code": {
                       "id": "Code_370b_1",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41339",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "MODERATE",
@@ -12546,7 +12546,7 @@
                     "code": {
                       "id": "Code_370c_1",
                       "extensionAttributes": [],
-                      "code": "C61376",
+                      "code": "C41340",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "SEVERE",
@@ -16506,7 +16506,7 @@
                     "code": "C69174",
                     "codeSystem": "http://www.cdisc.org",
                     "codeSystemVersion": "2026-03-27",
-                    "decode": "LBORRESU",
+                    "decode": "Unit of Volume Fraction",
                     "instanceType": "Code"
                   },
                   "standardCodeAliases": [],
@@ -17972,7 +17972,7 @@
                     "code": "C64571",
                     "codeSystem": "http://www.cdisc.org",
                     "codeSystemVersion": "2026-03-27",
-                    "decode": "LBORRESU",
+                    "decode": "Unit of Mass Concentration",
                     "instanceType": "Code"
                   },
                   "standardCodeAliases": [],
@@ -27476,7 +27476,7 @@
                     "code": {
                       "id": "Code_269_46",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64858",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Protein",
@@ -32529,7 +32529,7 @@
                     "code": {
                       "id": "Code_269_115",
                       "extensionAttributes": [],
-                      "code": "C64853",
+                      "code": "C64858",
                       "codeSystem": "http://www.cdisc.org",
                       "codeSystemVersion": "2026-03-27",
                       "decode": "Protein",
@@ -34328,7 +34328,6 @@
               "BiomedicalConcept_20",
               "BiomedicalConcept_21",
               "BiomedicalConcept_22",
-              "BiomedicalConcept_23",
               "BiomedicalConcept_24",
               "BiomedicalConcept_25",
               "BiomedicalConcept_77",
@@ -34912,10 +34911,10 @@
         "type": {
           "id": "Code_575",
           "extensionAttributes": [],
-          "code": "C12345",
+          "code": "C70817",
           "codeSystem": "http://www.cdisc.org",
           "codeSystemVersion": "2025-09-26",
-          "decode": "Decode",
+          "decode": "Protocol",
           "instanceType": "Code"
         },
         "templateName": "SPONSOR",
@@ -34923,7 +34922,7 @@
           {
             "id": "StudyDefinitionDocumentVersion_1",
             "extensionAttributes": [],
-            "version": "",
+            "version": "Amendment A",
             "status": {
               "id": "Code_7",
               "extensionAttributes": [],
