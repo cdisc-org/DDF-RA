@@ -9,6 +9,7 @@ The digitization is performed by automated mapping and manual updates and interp
 -	The business therapeutic area is added as an example. This information is not derived from the pdf protocol.
 -	Amendment information was not present in the protocol. So the corresponding part is empty in USDM.
 -	An explicit protocol approval or signature date was not provided in the pdf document. Therefore, a global approval date of 01 June 2006 was assumed based on the year mentioned in the footnote.
+-   The M11 code and decode for the governance date type was used. This is seen as an extension to the standard GovernanceDate type values provided by CDISC.
 -	Although not explicitly mentioned in the protocol, it was assumed that the protocol describes a phase 2 study.
 -	The study design does not include a follow-up period. Instead, it refers to another extension design. Therefore, the only study periods included in the USDM representation are the Screening and Treatment period.
 
